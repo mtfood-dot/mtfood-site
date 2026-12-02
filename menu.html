@@ -393,6 +393,10 @@
     box-shadow:0 3px 8px -2px rgba(247,181,0,.5);transition:transform .12s ease;
   }
   .add-btn:active{transform:scale(.94);}
+  .plus-btn{width:44px;height:44px;border-radius:50%;border:none;background:var(--gold-500);color:#263238;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px -2px rgba(0,0,0,.25);transition:transform .12s ease;}
+  .plus-btn:active{transform:scale(.92);}
+  .plus-btn:focus-visible,.ds-note textarea:focus-visible{outline:3px solid var(--blue-700);outline-offset:2px;}
+  .plus-btn svg{width:22px;height:22px;display:block;}
   .add-btn{min-height:44px;min-width:88px;font-size:13.5px;}
   .qty-stepper{padding:4px 6px;gap:6px;}
   .qty-stepper button{width:38px;height:38px;font-size:18px;border-radius:10px;}
@@ -476,6 +480,17 @@
   .opt-row .on{flex:1;font-size:15px;}
   .opt-row .op{font-weight:800;font-size:14px;white-space:nowrap;}
   .opt-row.dis{opacity:.45;cursor:not-allowed;}
+  .dish-sheet .ds-info{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:#E8EEF6;color:#263238;font-size:13.5px;line-height:1.5;}
+  .dish-sheet .ds-info .row{display:flex;justify-content:space-between;gap:10px;}
+  .dish-sheet .ds-info .row+.row{margin-top:4px;}
+  .dish-sheet .ds-info b{font-weight:800;}
+  .dish-sheet .ds-info .hint{color:#55616B;font-size:12.5px;margin-top:6px;}
+  html[dir="rtl"] .dish-sheet .ds-info .val{direction:ltr;unicode-bidi:isolate;}
+  .dish-sheet .ds-note{margin:14px 0 6px;}
+  .dish-sheet .ds-note label{display:block;font-size:13.5px;font-weight:800;color:var(--blue-900);margin-bottom:6px;}
+  .dish-sheet .ds-note textarea{width:100%;box-sizing:border-box;min-height:70px;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;resize:vertical;color:#263238;}
+  .dish-sheet .ds-note .cnt{font-size:12px;color:#55616B;text-align:end;margin-top:2px;}
+  .cart-line .cl-note{font-size:12px;color:#55616B;margin-top:2px;font-style:italic;}
   .ds-foot{display:flex;gap:10px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:#fff;}
   .ds-foot .qty-stepper{flex-shrink:0;}
   .ds-add{flex:1;min-height:50px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;background:var(--gold-500);color:var(--blue-900);display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-family:inherit;}
@@ -1070,7 +1085,7 @@ const I18N = {
     preThanksHtml: "Ton restaurant est fermé pour le moment. Ta commande lui sera envoyée dès son ouverture ({when}) et tu seras prévenu.<br>Tu peux l'annuler d'ici là depuis le suivi de commande. Paiement en espèces à la réception.",
     preMenuTag: "Précommande",
     optRequired: "Obligatoire", optOptional: "Facultatif", optPickOne: "Choisis 1 option", optPickN: "Choisis {n} option(s)", optPickRange: "Choisis entre {a} et {b} options", optUpTo: "Jusqu'à {n} option(s)",
-    dishAddTotal: "Ajouter", dishComplete: "Complète les choix obligatoires", dishClose: "Fermer", dishChoose: "Choisir",
+    dishDelivery: "Livraison", dishDeliveryAsk: "Calculée selon ton adresse", dishDeliveryFree: "Livraison offerte dès {n} DA d'achats", dishFrom: "Préparé par {r}", dishNoteLbl: "Note pour le restaurant (optionnel)", dishNotePh: "Ex : sans oignon, bien cuit, sans piment…", notesTooLong: "Tes notes sont trop longues (300 caractères au total). Raccourcis-les.", dishAddTotal: "Ajouter", dishComplete: "Complète les choix obligatoires", dishClose: "Fermer", dishChoose: "Choisir",
     days: { dimanche: "dimanche", lundi: "lundi", mardi: "mardi", mercredi: "mercredi", jeudi: "jeudi", vendredi: "vendredi", samedi: "samedi" },
     menuSoonLong: "Le menu de ce restaurant sera bientôt disponible.",
     prepOnly: "Préparation ≈ {m} min",
@@ -1249,7 +1264,7 @@ const I18N = {
     preThanksHtml: "المطعم مغلق حاليًا. سيُرسل طلبكم إليه فور فتحه ({when}) وسنُعلمكم بذلك.<br>يمكنكم إلغاؤه قبل ذلك من صفحة تتبع الطلب. الدفع نقدًا عند الاستلام.",
     preMenuTag: "طلب مسبق",
     optRequired: "إجباري", optOptional: "اختياري", optPickOne: "اختر خيارًا واحدًا", optPickN: "اختر {n} من الخيارات", optPickRange: "اختر من {a} إلى {b} خيارات", optUpTo: "حتى {n} من الخيارات",
-    dishAddTotal: "إضافة", dishComplete: "أكمل الخيارات الإجبارية", dishClose: "إغلاق", dishChoose: "اختيار",
+    dishDelivery: "التوصيل", dishDeliveryAsk: "تُحسب حسب عنوانك", dishDeliveryFree: "توصيل مجاني ابتداءً من {n} دج من المشتريات", dishFrom: "يحضّره {r}", dishNoteLbl: "ملاحظة للمطعم (اختياري)", dishNotePh: "مثال: بدون بصل، مطبوخ جيدًا، بدون حار…", notesTooLong: "ملاحظاتك طويلة جدًا (300 حرف في المجموع). اختصرها.", dishAddTotal: "إضافة", dishComplete: "أكمل الخيارات الإجبارية", dishClose: "إغلاق", dishChoose: "اختيار",
     days: { dimanche: "الأحد", lundi: "الاثنين", mardi: "الثلاثاء", mercredi: "الأربعاء", jeudi: "الخميس", vendredi: "الجمعة", samedi: "السبت" },
     menuSoonLong: "ستتوفر قائمة هذا المطعم قريبًا.",
     prepOnly: "التحضير ≈ {m} د",
@@ -1395,7 +1410,7 @@ function updateAccountLink() {
 }
 
 function saveCartForAfterLogin() {
-  const panier = Object.values(CART).map(l => ({ id: l.baseId || l.item.id, nom: l.item.nom, qty: l.qty, opts: l.opts || undefined }));
+  const panier = Object.values(CART).map(l => ({ id: l.baseId || l.item.id, nom: l.item.nom, qty: l.qty, opts: l.opts || undefined, note: l.note || undefined }));
   try { localStorage.setItem("mtd_reorder_cart", JSON.stringify(panier)); } catch(e) {}
 }
 function prefillCheckoutFromSession() {
@@ -1741,10 +1756,10 @@ function applyReorderIfAny() {
     if (partner === null) partner = pk;
     if (pk !== partner) { missing++; return; }
     if (hasGroups(item)) {
-      if (!(line.opts && putOptLine(item, line.opts, line.qty || 1))) missing++;
+      if (!(line.opts && putOptLine(item, line.opts, line.qty || 1, line.note))) missing++;
       return;
     }
-    CART[item.id] = { item, qty: (CART[item.id] ? CART[item.id].qty : 0) + (line.qty || 1) };
+    CART[item.id] = { item, qty: (CART[item.id] ? CART[item.id].qty : 0) + (line.qty || 1), note: String(line.note || "").trim().slice(0, DISH_NOTE_MAX) || undefined };
   });
   updateCartBar();
   if (Object.keys(CART).length) { renderCartLines(); openOverlay("cartOverlay"); }
@@ -2373,8 +2388,10 @@ function addBtnHtml(id) {
   if (it && noPrice(it)) return `<button class="add-btn" disabled>${t("noPriceShort")}</button>`;
   if (it && restoClosedInfo(it.partenaire) && !restoPre(it.partenaire)) return `<button class="add-btn" disabled>${t("closedShort")}</button>`;
   if (it && restoOutOfZone(it.partenaire)) return `<button class="add-btn" disabled>${t("outZoneShort")}</button>`;
-  return `<button class="add-btn" data-add="${id}">${t("add")}</button>`;
+  return plusBtnHtml(id);
 }
+const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function plusBtnHtml(id) { return `<button class="plus-btn" type="button" data-opt="${id}" aria-label="${escapeAttr(t("add"))}">${PLUS_SVG}</button>`; }
 const TRASH_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>';
 function decBtnInner(qty) { return qty <= 1 ? TRASH_SVG : "−"; }
 function decBtnAttrs(qty) { return qty <= 1 ? ' class="trash" aria-label="' + escapeAttr(t("removeLine")) + '"' : ""; }
@@ -2442,7 +2459,7 @@ function changeQty(id, delta) {
   const next = Math.max(0, current + delta);
 
   if (next === 0) delete CART[id];
-  else CART[id] = { item, qty: next };
+  else CART[id] = { item, qty: next, note: CART[id] ? CART[id].note : undefined };
 
   const ctrl = $("ctrl-" + id);
   if (ctrl) ctrl.innerHTML = next > 0 ? qtyStepperHtml(id, next) : addBtnHtml(id);
@@ -2472,7 +2489,7 @@ function optCtrlHtml(item) {
     const q = last ? last.qty : 2;
     return `<div class="qty-stepper"><button data-optdec="${item.id}"${decBtnAttrs(q)}>${decBtnInner(q)}</button><span>${n}</span><button data-opt="${item.id}">+</button></div>`;
   }
-  return `<button class="add-btn" data-opt="${item.id}">${t("dishChoose")}</button>`;
+  return plusBtnHtml(item.id);
 }
 function refreshOptCtrl(baseId) {
   const item = MENU.find(i => String(i.id) === String(baseId));
@@ -2497,13 +2514,22 @@ function canAddItem(item) {
   }
   return true;
 }
-let DISH = null;   // { item, sel: { groupIndex: [noms] }, qty }
+let DISH = null;   // { item, sel: { groupIndex: [noms] }, qty, note }
+const DISH_NOTE_MAX = 80;
+/* Infos affichées dans la fiche : restaurant, frais de livraison (fournis par le serveur pour l'adresse du client) */
+function dishInfoHtml(it) {
+  const q = restoQuoteOf(it.partenaire);
+  const fee = (q && q.covered && isFinite(q.fee)) ? `<b class="val"><bdi dir="ltr">${q.fee} DA</bdi></b>` : `<b>${escapeHtml(t("dishDeliveryAsk"))}</b>`;
+  const free = (LOY && LOY.freeFrom > 0) ? `<div class="hint">${escapeHtml(t("dishDeliveryFree").replace("{n}", LOY.freeFrom))}</div>` : "";
+  const from = it.partenaire ? `<div class="row"><span>${escapeHtml(t("dishFrom").replace("{r}", it.partenaire))}</span></div>` : "";
+  return `<div class="ds-info">${from}<div class="row"><span>${escapeHtml(t("dishDelivery"))}</span>${fee}</div>${free}</div>`;
+}
 function openDish(id) {
   const item = MENU.find(i => String(i.id) === String(id));
   if (!item) return;
   if (hasGroups(item) && !canAddItem(item)) return;
   const inCart = !hasGroups(item) && CART[item.id] ? CART[item.id].qty : 0;
-  DISH = { item, sel: {}, qty: inCart || 1, inCart };
+  DISH = { item, sel: {}, qty: inCart || 1, inCart, note: (!hasGroups(item) && CART[item.id] && CART[item.id].note) || "" };
   renderDish();
   openOverlay("dishOverlay");
   const sc = $("dishSheet").querySelector(".ds-scroll"); if (sc) sc.scrollTop = 0;
@@ -2536,7 +2562,11 @@ function renderDish() {
       <h3 class="ds-name">${escapeHtml(itemName(it))}</h3>
       <div class="ds-price"><bdi dir="ltr">${it.prix} DA</bdi></div>
       ${itemDesc(it) ? `<p class="ds-desc">${escapeHtml(itemDesc(it))}</p>` : ""}
+      ${dishInfoHtml(it)}
       ${groups}
+      <div class="ds-note"><label for="dsNote">${escapeHtml(t("dishNoteLbl"))}</label>
+        <textarea id="dsNote" maxlength="${DISH_NOTE_MAX}" rows="3" placeholder="${escapeAttr(t("dishNotePh"))}">${escapeHtml(DISH.note || "")}</textarea>
+        <div class="cnt" id="dsNoteCnt"><bdi dir="ltr">${(DISH.note || "").length}/${DISH_NOTE_MAX}</bdi></div></div>
     </div>
     <div class="ds-foot">
       <div class="qty-stepper"><button type="button" id="dsMinus"${decBtnAttrs(DISH.qty)}>${decBtnInner(DISH.qty)}</button><span>${DISH.qty}</span><button type="button" id="dsPlus">+</button></div>
@@ -2554,6 +2584,7 @@ function renderDish() {
   });
   $("dsPlus").addEventListener("click", () => { if (DISH.qty < 20) { DISH.qty++; rerenderDish(); } });
   $("dsAdd").addEventListener("click", addDishToCart);
+  $("dsNote").addEventListener("input", (e) => { DISH.note = e.target.value.slice(0, DISH_NOTE_MAX); $("dsNoteCnt").innerHTML = '<bdi dir="ltr">' + DISH.note.length + "/" + DISH_NOTE_MAX + "</bdi>"; });
   sheet.querySelectorAll("input[data-og]").forEach(inp => inp.addEventListener("change", () => {
     const g = (it.groups || []).find(z => String(z.i) === inp.dataset.og), nm = g.options[Number(inp.dataset.oi)].nom;
     let cur = (DISH.sel[g.i] || []).slice();
@@ -2573,7 +2604,7 @@ function addDishToCart() {
   if (!canAddItem(it)) return;
   if (!hasGroups(it)) {
     const next = Math.min(50, DISH.qty);
-    CART[it.id] = { item: it, qty: next };
+    CART[it.id] = { item: it, qty: next, note: (DISH.note || "").trim() || undefined };
     closeDish();
     const ctrl = $("ctrl-" + it.id); if (ctrl) { ctrl.innerHTML = qtyStepperHtml(it.id, next); bindCardEvents(); }
     updateCartBar();
@@ -2582,7 +2613,7 @@ function addDishToCart() {
     return;
   }
   const sel = it.groups.map(g => ({ g: g.i, o: (DISH.sel[g.i] || []).slice() })).filter(x => x.o.length);
-  putOptLine(it, sel, DISH.qty);
+  putOptLine(it, sel, DISH.qty, DISH.note);
   const base = it.id;
   closeDish();
   refreshOptCtrl(base);
@@ -2591,17 +2622,18 @@ function addDishToCart() {
   if (window.MTToast) MTToast.ok(t("addedCart"), { silent: true });
 }
 /* Ajoute (ou cumule) une ligne « plat + options » au panier ; renvoie false si les choix ne correspondent plus au menu */
-function putOptLine(it, sel, qty) {
+function putOptLine(it, sel, qty, note) {
+  note = String(note || "").trim().slice(0, DISH_NOTE_MAX);
   let extra = 0;
   for (const x of sel) {
     const g = it.groups.find(z => z.i === x.g);
     if (!g) return false;
     for (const nm of x.o) { const o = g.options.find(z => z.nom === nm); if (!o) return false; extra += o.prix; }
   }
-  const sig = sel.map(x => x.g + ":" + x.o.join(",")).join(";");
+  const sig = sel.map(x => x.g + ":" + x.o.join(",")).join(";") + (note ? "|" + note : "");
   const key = it.id + "#" + hashSig_(sig);
   const prev = CART[key];
-  CART[key] = { item: Object.assign({}, it, { prix: it.prix + extra }), qty: Math.min(50, (prev ? prev.qty : 0) + qty), opts: sel, optLabel: sel.map(x => x.o.join(", ")).join(" · "), baseId: it.id };
+  CART[key] = { item: Object.assign({}, it, { prix: it.prix + extra }), qty: Math.min(50, (prev ? prev.qty : 0) + qty), opts: sel, optLabel: sel.map(x => x.o.join(", ")).join(" · "), baseId: it.id, note: note || undefined };
   return true;
 }
 /* Changer la quantité d'une ligne avec options depuis le panier */
@@ -2642,6 +2674,7 @@ function renderCartLines() {
           <div style="flex:1">
             <div class="cl-name">${escapeHtml(itemName(l.item))}</div>
             ${l.optLabel ? `<div class="cl-opts">${escapeHtml(l.optLabel)}</div>` : ""}
+            ${l.note ? `<div class="cl-note">${escapeHtml(l.note)}</div>` : ""}
             <div class="cl-price"><bdi dir="ltr">${l.qty} × ${l.item.prix} DA</bdi></div>
           </div>
           <div class="qty-stepper">
@@ -3384,7 +3417,8 @@ function submitOrder() {
   const name = $("fName").value.trim();
   const phone = $("fPhone").value.trim();
   const address = fullAddressText();
-  const notes = $("fNotes").value.trim();
+  const lineNotes = Object.values(CART).filter(l => l.note).map(l => "• " + l.item.nom + (l.optLabel ? " (" + l.optLabel + ")" : "") + " : " + l.note);
+  const notes = lineNotes.concat($("fNotes").value.trim() ? [$("fNotes").value.trim()] : []).join("\n");
   const errBox = $("chkError");
 
   errBox.classList.remove("show");
@@ -3398,6 +3432,7 @@ function submitOrder() {
   if (!Object.keys(CART).length) {
     return showCheckoutError(t("emptyCartErr"));
   }
+  if (notes.length > 300) return showCheckoutError(t("notesTooLong"));
 
   const { subtotal } = cartTotals();
   const dl = deliveryFor(subtotal);
