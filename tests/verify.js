@@ -118,6 +118,40 @@ for (const f of pages) {
     await p.close();
   }
 
+  /* 3d. Menu client : icône « + », fiche plat (livraison, note pour le restaurant) */
+  console.log("3d. Menu client (icône +, fiche plat, note)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "menu.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        const sleep = (x) => new Promise((y) => setTimeout(y, x));
+        const items = [{ id: "P1", nom: "Pizza", prix: 800, partenaire: "R", categorie: "Pizza", categories: "Pizza", disponible: "OUI" },
+          { id: "P2", nom: "Tacos", prix: 600, partenaire: "R", categorie: "Tacos", categories: "Tacos", disponible: "OUI", groups: [{ i: 0, titre: "Sauce", min: 1, max: 1, options: [{ nom: "A", prix: 0 }, { nom: "B", prix: 50 }] }] }];
+        MENU = items; ACTIVE_RESTO = "r"; try { menuForResto = () => items; } catch (e) {}
+        document.getElementById("grid").innerHTML = items.map((i) => '<div class="card" data-optcard="' + i.id + '"><div id="ctrl-' + i.id + '">' + (hasGroups(i) ? optCtrlHtml(i) : addBtnHtml(i.id)) + "</div></div>").join("");
+        bindCardEvents();
+        out.plus = document.querySelectorAll("#grid .plus-btn").length === 2 && !document.querySelector("#grid .add-btn:not([disabled])");
+        document.querySelector("#ctrl-P1 .plus-btn").click(); await sleep(80);
+        out.sheet = document.getElementById("dishOverlay").classList.contains("show") && !!document.getElementById("dsNote") && !!document.querySelector("#dishSheet .ds-info") && /800/.test(document.querySelector("#dishSheet .ds-price").textContent);
+        document.getElementById("dsNote").value = "sans olives"; document.getElementById("dsNote").dispatchEvent(new Event("input"));
+        document.getElementById("dsAdd").click(); await sleep(80);
+        out.noteSaved = !!(CART["P1"] && CART["P1"].qty === 1 && CART["P1"].note === "sans olives");
+        changeQty("P1", 1); out.noteKept = CART["P1"] && CART["P1"].qty === 2 && CART["P1"].note === "sans olives";
+        document.querySelector("#ctrl-P2 .plus-btn").click(); await sleep(80);
+        out.optBlocked = document.getElementById("dsAdd").disabled === true;
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.plus ? ok("icône + à la place du bouton Ajouter") : ko("menu.html : icône + absente ou ancien bouton encore présent " + (r.e || ""));
+    r.sheet ? ok("le + ouvre la fiche (prix, livraison, note)") : ko("menu.html : la fiche plat ne s'ouvre pas ou est incomplète " + (r.e || ""));
+    r.noteSaved ? ok("la note est enregistrée sur la ligne du panier") : ko("menu.html : note non enregistrée");
+    r.noteKept ? ok("le + de la carte conserve la note") : ko("menu.html : la note est perdue au changement de quantité");
+    r.optBlocked ? ok("plat à options : choix obligatoire conservé") : ko("menu.html : plat à options ajoutable sans choix");
+    p.__errs.length ? ko("menu.html (fiche) erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("fiche plat sans erreur JS");
+    await p.close();
+  }
+
   /* 3c. Bandeaux sur les autres pages */
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
