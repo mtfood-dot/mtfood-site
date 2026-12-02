@@ -3330,7 +3330,7 @@ function entityCardHtml(kind, item, extraMeta) {
       </div>
       <div class="pin-row">
         <input type="text" inputmode="numeric" maxlength="${kind === "partner" ? 6 : 4}" aria-label="${escapeAttr(t("btnSavePin"))}" data-error-after="closest:.pin-row" placeholder="${item.pin ? "••••" + (kind === "partner" ? "••" : "") : (kind === "partner" ? "------" : "----")}">
-        ${kind === "partner" ? '<button class="btn-action btn-genpin" type="button" title="PIN">🎲</button><button class="btn-action btn-whatsapp btn-wapin" type="button" data-tel="' + tel + '" title="WhatsApp">📲</button>' : ""}
+        <button class="btn-action btn-genpin" type="button" data-kind="${kind}" title="PIN">🎲</button><button class="btn-action btn-whatsapp btn-wapin" type="button" data-kind="${kind}" data-tel="${tel}" title="WhatsApp">📲</button>
         <button class="btn-action btn-savepin" type="button" data-savepin-kind="${kind}" data-savepin-tel="${tel}">${escapeHtml(t("btnSavePin"))}</button>
       </div>
     </div>
@@ -3388,6 +3388,7 @@ function driverCardHtml(d) {
       </div>
       <div class="pin-row">
         <input type="text" inputmode="numeric" maxlength="4" aria-label="${escapeAttr(t("btnSavePin"))}" data-error-after="closest:.pin-row" placeholder="${d.pin ? "••••" : "----"}">
+        <button class="btn-action btn-genpin" type="button" data-kind="driver" title="PIN">🎲</button><button class="btn-action btn-whatsapp btn-wapin" type="button" data-kind="driver" data-tel="${tel}" title="WhatsApp">📲</button>
         <button class="btn-action btn-savepin" type="button" data-savepin-kind="driver" data-savepin-tel="${tel}">${escapeHtml(t("btnSavePin"))}</button>
       </div>
       ${editSection}
@@ -3401,27 +3402,30 @@ function wireEntityButtons(containerId) {
   });
   document.querySelectorAll("#" + containerId + " .btn-genpin").forEach(btn => {
     btn.addEventListener("click", () => {
-      /* PIN aléatoire à 6 chiffres (sans suite ni répétition) à vérifier puis enregistrer */
+      /* PIN aléatoire (6 chiffres restaurant, 4 chiffres livreur), sans suite ni répétition, à vérifier puis enregistrer */
+      const len = btn.dataset.kind === "partner" ? 6 : 4, base = Math.pow(10, len - 1);
       let pin;
-      do { const a = new Uint32Array(1); crypto.getRandomValues(a); pin = String(100000 + (a[0] % 900000)); }
+      do { const a = new Uint32Array(1); crypto.getRandomValues(a); pin = String(base + (a[0] % (9 * base))); }
       while (/^(\d)\1+$/.test(pin) || "1234567890123456".indexOf(pin) >= 0 || "6543210987654321".indexOf(pin) >= 0);
       btn.closest(".pin-row").querySelector("input").value = pin;
     });
   });
   document.querySelectorAll("#" + containerId + " .btn-wapin").forEach(btn => {
     btn.addEventListener("click", async () => {
-      /* Enregistre le PIN saisi puis ouvre WhatsApp vers le restaurant avec ce PIN */
+      /* Enregistre le PIN saisi puis ouvre WhatsApp vers le restaurant ou le livreur avec ce PIN */
+      const isPartner = btn.dataset.kind === "partner";
       const input = btn.closest(".pin-row").querySelector("input"), pin = input.value.trim();
       hideError($("errorBox")); hideSuccess($("successBox"));
-      if (!/^[0-9]{6}$/.test(pin)) { MTForm.fail(input, t("pinInvalid6")); return; }
+      if (!(isPartner ? /^[0-9]{6}$/ : /^[0-9]{4}$/).test(pin)) { MTForm.fail(input, isPartner ? t("pinInvalid6") : t("pinInvalid")); return; }
       const wa = phoneToWaNumber(btn.dataset.tel);
       const w = window.open("about:blank", "_blank");
       btn.disabled = true;
       try {
-        const data = await apiGet({ action: "setPartnerPin", password: SESSION_PASSWORD, telephone: btn.dataset.tel, pin: pin });
+        const data = await apiGet({ action: isPartner ? "setPartnerPin" : "setDriverPin", password: SESSION_PASSWORD, telephone: btn.dataset.tel, pin: pin });
         if (!data.success) { if (w) w.close(); showError($("errorBox"), data.error || t("savePinFailedGeneric")); return; }
-        const item = PARTNERS.find(x => String(x.telephone) === String(btn.dataset.tel)); if (item) item.pin = pin;
+        const item = (isPartner ? PARTNERS : DRIVERS).find(x => String(x.telephone) === String(btn.dataset.tel)); if (item) item.pin = pin;
         showSuccess($("successBox"), t("pinSaved"));
+        if (!isPartner) renderDrivers();
         const msg = "Bonjour, voici votre nouveau code PIN MT Food : " + pin + "\nConnectez-vous avec votre numéro de téléphone et ce code. Gardez-le secret.\n\nمرحباً، رمز PIN الجديد الخاص بك في MT Food : " + pin;
         const url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg);
         if (w) w.location = url; else window.location = url;

@@ -171,6 +171,38 @@ for (const f of pages) {
     await p.close();
   }
 
+  /* 3e. Admin : PIN livreur (générer 4 chiffres + envoyer par WhatsApp) */
+  console.log("3e. Admin (PIN livreur par WhatsApp)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "espace-admin.html")); await p.waitForTimeout(400);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        const calls = [], opened = []; const sleep = (x) => new Promise((y) => setTimeout(y, x));
+        window.apiGet = async (q) => { calls.push(q); return { success: true }; };
+        window.open = (u) => { const w = { location: "", close() {} }; opened.push(w); return w; };
+        DRIVERS = [{ nom: "Liv", telephone: "0656190039", statut: "Actif" }]; renderDrivers();
+        const row = document.querySelector("#listDrivers .pin-row"); if (!row) { out.e = "carte livreur absente : " + document.getElementById("listDrivers").innerHTML.slice(0, 80); return out; }
+        const inp = row.querySelector("input"), gen = row.querySelector(".btn-genpin"), wa = row.querySelector(".btn-wapin");
+        out.btns = !!gen && !!wa;
+        gen.click(); out.pin4 = /^[0-9]{4}$/.test(inp.value);
+        wa.click(); await sleep(150);
+        out.action = calls.length === 1 && calls[0].action === "setDriverPin" && /^[0-9]{4}$/.test(calls[0].pin);
+        out.wa = opened.length === 1 && String(opened[0].location).indexOf("https://wa.me/") === 0 && String(opened[0].location).indexOf(encodeURIComponent(calls[0].pin)) > 0;
+        const row2 = document.querySelector("#listDrivers .pin-row"), inp2 = row2.querySelector("input"); inp2.value = "12"; calls.length = 0; row2.querySelector(".btn-wapin").click(); await sleep(100);
+        out.reject = calls.length === 0;
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.btns ? ok("livreur : boutons 🎲 et 📲 présents") : ko("espace-admin : boutons PIN livreur absents " + (r.e || ""));
+    r.pin4 ? ok("livreur : PIN généré à 4 chiffres") : ko("espace-admin : PIN livreur non généré");
+    r.action ? ok("livreur : setDriverPin appelé avec le PIN") : ko("espace-admin : setDriverPin non appelé");
+    r.wa ? ok("livreur : WhatsApp ouvert avec le PIN") : ko("espace-admin : lien WhatsApp livreur incorrect");
+    r.reject ? ok("livreur : PIN invalide refusé avant envoi") : ko("espace-admin : un PIN invalide est envoyé");
+    p.__errs.length ? ko("espace-admin erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("espace-admin sans erreur JS (PIN livreur)");
+    await p.close();
+  }
+
   /* 4. Cache hors-ligne : sw.js doit changer à chaque modification des pages */
   console.log("4. Service worker (version du cache)");
   try {
