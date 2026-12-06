@@ -1326,7 +1326,7 @@ const CAT_AR = { "traditionnel": "تقليدي", "pizza": "بيتزا", "fast fo
   "salades & entrees": "سلطات ومقبلات", "desserts": "حلويات", "boissons": "مشروبات", "cafe & the": "قهوة وشاي", "sandwichs": "ساندويتشات",
   "burgers": "برغر", "burger": "برغر", "tacos": "طاكوس", "autre": "أخرى", "patisserie": "حلويات", "gateaux": "حلويات",
   "poutine": "بوتين", "poutines": "بوتين", "fajitas": "فاجيتا", "gratin": "غراتان", "gratins": "غراتان", "sandwich": "ساندويتش",
-  "boisson": "مشروبات", "dessert": "حلويات", "pates": "معكرونة", "pizzas": "بيتزا", "wraps": "راب", "crepes": "كريب", "jus": "عصائر" };
+  "boisson": "مشروبات", "dessert": "حلويات", "pates": "معكرونة", "pizzas": "بيتزا", "wraps": "راب", "crepes": "كريب", "jus": "عصائر", "sushi": "سوشي", "sushis": "سوشي" };
 function catLabel(cat) {
   if (cat === ALL_CAT) return t("allCat");
   if (LANG !== "ar") return cat;
@@ -1866,6 +1866,7 @@ const CAT_SVG = {
   salade: "<ellipse cx='14' cy='24' rx='8' ry='6' fill='#5DB85C'/><ellipse cx='25' cy='20' rx='9' ry='7' fill='#7BCB6B'/><ellipse cx='35' cy='24' rx='7' ry='5.5' fill='#5DB85C'/><circle cx='19' cy='19' r='3.4' fill='#D6402B'/><circle cx='32' cy='21' r='3' fill='#D6402B'/><circle cx='25' cy='14' r='2.4' fill='#F7B500'/><path d='M5 25H43Q43 41 24 41Q5 41 5 25Z' fill='#1553A4'/><path d='M10 30H38' stroke='#3D6FB8' stroke-width='2' stroke-linecap='round'/>",
   pates: "<path d='M9 27Q12 11 19 20T28 17T38 27' fill='none' stroke='#F2C14E' stroke-width='3.6' stroke-linecap='round'/><path d='M13 25Q18 15 24 22T35 24' fill='none' stroke='#E8A924' stroke-width='3' stroke-linecap='round'/><circle cx='24' cy='19' r='4.4' fill='#D6402B'/><circle cx='23' cy='18' r='1.2' fill='#E9776A'/><path d='M5 27H43Q43 42 24 42Q5 42 5 27Z' fill='#fff' stroke='#1553A4' stroke-width='3' stroke-linejoin='round'/>",
   viande: "<path d='M9 23Q7 12 20 10Q35 7 41 19Q45 31 32 39Q17 45 11 34Q9 29 9 23Z' fill='#C0503F' stroke='#8E2F23' stroke-width='2'/><path d='M14 22Q14 15 22 14Q32 12 36 20Q38 28 30 34Q20 38 16 31Q14 27 14 22Z' fill='none' stroke='#EFA899' stroke-width='2'/><circle cx='28' cy='24' r='5' fill='#F4EBDD' stroke='#CDBFA8' stroke-width='1.5'/>",
+  sushi: "<circle cx='24' cy='25' r='16' fill='#263238'/><circle cx='24' cy='25' r='12' fill='#fff'/><circle cx='24' cy='25' r='6.5' fill='#F26B4E'/><circle cx='24' cy='25' r='2.4' fill='#FDBA9E'/><path d='M14 19Q17 15 21 14' fill='none' stroke='#E8EEF6' stroke-width='2' stroke-linecap='round'/>",
   poisson: "<path d='M36 24 46 13V35Z' fill='#2F7FC8'/><ellipse cx='22' cy='24' rx='17' ry='11' fill='#3E8FD6'/><path d='M22 14Q28 24 22 34' fill='none' stroke='#2F7FC8' stroke-width='2'/><path d='M14 30Q22 36 30 31' fill='none' stroke='#9CCBF2' stroke-width='2.2' stroke-linecap='round'/><circle cx='12' cy='21' r='3' fill='#fff'/><circle cx='11.2' cy='21' r='1.4' fill='#263238'/>",
   soupe: "<path d='M17 13Q14 9 17 5M24 13Q21 9 24 5M31 13Q28 9 31 5' fill='none' stroke='#9DB7DE' stroke-width='2.4' stroke-linecap='round'/><ellipse cx='24' cy='25' rx='19' ry='5' fill='#F7B500'/><path d='M5 25H43Q43 42 24 42Q5 42 5 25Z' fill='#D6402B'/><path d='M11 32H37' stroke='#EE7A66' stroke-width='2' stroke-linecap='round'/><circle cx='18' cy='25' r='1.5' fill='#5DB85C'/><circle cx='28' cy='26' r='1.5' fill='#5DB85C'/>",
   petitdej: "<path d='M4 32Q7 11 24 8Q41 11 44 32Q38 26 34 29Q30 20 24 20Q18 20 14 29Q10 26 4 32Z' fill='#E8A24A' stroke='#B8741F' stroke-width='2' stroke-linejoin='round'/><path d='M15 12 18 26M24 9V20M33 12 30 26' fill='none' stroke='#B8741F' stroke-width='1.8' stroke-linecap='round'/><path d='M5 36H43' stroke='#F7B500' stroke-width='3' stroke-linecap='round'/>",
@@ -1898,14 +1899,15 @@ const CAT_ICONS = [
   [/salade|entree|سلط|مقبل/, "salade"],
   [/pate|pasta|معكرونة|عجين/, "pates"],
   [/viande|grill|brochette|steak|لحم|مشاوي/, "viande"],
-  [/poisson|sushi|\bmer\b|سمك/, "poisson"],
+  [/sushi|maki|سوشي/, "sushi"],
+  [/poisson|\bmer\b|سمك/, "poisson"],
   [/soupe|chorba|شوربة|حساء/, "soupe"],
   [/petit.?dej|breakfast|croissant|viennoiserie|فطور/, "petitdej"],
   [/dessert|gateau|patisserie|tarte|crepe|glace|حلويات|حلوى|كيك|مثلجات/, "dessert"],
   [/boisson|jus|soda|مشروب|عصير/, "boisson"]
 ];
 /* Ordre d'affichage fixe (comme sur les grandes applications), les catégories inconnues passent à la fin. */
-const CAT_ORDER = ["pack", "traditionnel", "pizza", "fastfood", "burger", "tacos", "poutine", "fajitas", "sandwich", "poulet", "viande", "defaut", "salade", "soupe", "pates", "gratin", "poisson", "petitdej", "dessert", "boisson", "cafe"];
+const CAT_ORDER = ["pack", "traditionnel", "pizza", "fastfood", "burger", "tacos", "poutine", "fajitas", "sandwich", "poulet", "viande", "defaut", "salade", "soupe", "pates", "gratin", "sushi", "poisson", "petitdej", "dessert", "boisson", "cafe"];
 function catKey(cat) {
   const k = String(cat).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   for (const [re, name] of CAT_ICONS) { if (re.test(k)) return name; }
