@@ -188,6 +188,7 @@ if ("serviceWorker" in navigator) {
       <input type="text" id="fNumero" data-required placeholder="Ex: MT-K7R4" autocomplete="off">
       <button id="searchBtn" type="button">Suivre</button>
     </div>
+    <input type="tel" id="fTrackPhone" autocomplete="tel" inputmode="tel" placeholder="Téléphone de la commande (si tu n'as pas le lien)" style="margin-top:8px;width:100%;">
     <div class="error-box" id="errorBox"></div>
   </div>
 
@@ -246,6 +247,7 @@ const I18N = {
     lblNumero: "Numéro de commande",
     searchText: "Entre le numéro de ta commande (reçu à la validation) pour voir où en est ton livreur.",
     numeroPlaceholder: "Ex: MT-K7R4",
+    phonePlaceholder: "Téléphone de la commande (si tu n'as pas le lien)",
     searchBtn: "Suivre",
     navMenu: "← Retour au menu",
     navAccount: "👤 Mes commandes",
@@ -289,6 +291,7 @@ const I18N = {
     lblNumero: "رقم الطلب",
     searchText: "أدخل رقم طلبك (المُستلم عند التأكيد) لمعرفة أين وصل عامل التوصيل.",
     numeroPlaceholder: "مثال: MT-K7R4",
+    phonePlaceholder: "هاتف الطلب (إذا لم يكن لديك الرابط)",
     searchBtn: "تتبع",
     navMenu: "← العودة إلى القائمة",
     navAccount: "👤 طلباتي",
@@ -340,6 +343,7 @@ function applyLanguage(){
   $("lblNumero").textContent = t("lblNumero");
   $("searchText").textContent = t("searchText");
   $("fNumero").placeholder = t("numeroPlaceholder");
+  $("fTrackPhone").placeholder = t("phonePlaceholder");
   $("searchBtn").textContent = t("searchBtn");
   $("navMenu").textContent = t("navMenu");
   $("navAccount").textContent = t("navAccount");
@@ -398,9 +402,18 @@ async function registerNativePush_(sendToken, onReceived) {
   return true;
 }
 
+/* Clé de suivi : dans le lien (?k=), sinon mémorisée sur cet appareil ; téléphone saisi à la main en repli */
+let CURRENT_K = "";
+function trackExtra_() {
+  const e = {};
+  if (CURRENT_K) e.k = CURRENT_K;
+  const ph = ($("fTrackPhone") && $("fTrackPhone").value || "").trim();
+  if (ph) e.trackPhone = ph;
+  return e;
+}
 async function registerPushToken_(role, telephone, orderNumber) {
   try {
-    if (await registerNativePush_(tk => apiGet({ action: "saveFcmToken", role: role, pushToken: tk, token: tk, telephone: telephone || "", orderNumber: orderNumber || "" }), () => fetchOnce())) return;
+    if (await registerNativePush_(tk => apiGet(Object.assign({ action: "saveFcmToken", role: role, pushToken: tk, token: tk, telephone: telephone || "", orderNumber: orderNumber || "" }, trackExtra_())), () => fetchOnce())) return;
     if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
     if (typeof firebase === "undefined") return;
     if (Notification.permission === "denied") return;
@@ -415,7 +428,7 @@ async function registerPushToken_(role, telephone, orderNumber) {
     const messaging = firebase.messaging();
     const token = await messaging.getToken({ vapidKey: FCM_VAPID_KEY, serviceWorkerRegistration: reg });
     if (!token) return;
-    await apiGet({ action: "saveFcmToken", role: role, token: token, telephone: telephone || "", orderNumber: orderNumber || "" });
+    await apiGet(Object.assign({ action: "saveFcmToken", role: role, token: token, telephone: telephone || "", orderNumber: orderNumber || "" }, trackExtra_()));
   } catch (e) {
     console.warn("Notifications push non activées :", e);
   }
@@ -700,7 +713,7 @@ async function fetchOnce(){
   try {
     let data = null;
     try { data = await sbTrack(CURRENT_NUMERO); LAST_SRC = "sb"; } catch (e) { data = null; }
-    if (!data) { LAST_SRC = "gas"; data = await apiGet({ action: "getOrderLocation", numero: CURRENT_NUMERO }); }
+    if (!data) { LAST_SRC = "gas"; data = await apiGet(Object.assign({ action: "getOrderLocation", numero: CURRENT_NUMERO }, trackExtra_())); }
     if (!data.success) {
       showError(data.error || t("notFound"));
       stopPolling();
@@ -725,8 +738,12 @@ async function pollLoop(){
   await fetchOnce();
   if (POLL_INTERVAL_ID !== null) POLL_INTERVAL_ID = setTimeout(pollLoop, LAST_SRC === "sb" ? 5000 : 12000);   // 5 s depuis Supabase, 12 s depuis Apps Script
 }
-async function startTracking(numero){
+async function startTracking(numero, k){
   CURRENT_NUMERO = numero;
+  try {
+    if (k) localStorage.setItem("mt_trk_" + numero, k);
+    CURRENT_K = k || localStorage.getItem("mt_trk_" + numero) || "";
+  } catch (e) { CURRENT_K = k || ""; }
   stopPolling();
   $("searchBtn").disabled = true;
   await fetchOnce();
@@ -754,7 +771,7 @@ document.addEventListener("DOMContentLoaded", function(){
   const numeroParam = String(params.get("cmd") || params.get("numero") || "").trim().toUpperCase();
   if (numeroParam) {
     $("fNumero").value = numeroParam;
-    startTracking(numeroParam);
+    startTracking(numeroParam, String(params.get("k") || "").trim());
   }
 });
 </script>

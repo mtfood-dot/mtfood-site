@@ -3493,7 +3493,8 @@ function submitOrder() {
       $("orderNoDisplay").textContent = res.orderNumber;
       { const isPre = !!res.preorder; $("orderSentTitle").textContent = t(isPre ? "preSentTitle" : "orderSentTitle");
         $("thanksText").innerHTML = isPre ? t("preThanksHtml").replace("{when}", payload.preWhen || "") : t("thanksHtml"); }
-      $("trackOrderLink").href = "suivi-commande.html?cmd=" + encodeURIComponent(res.orderNumber);
+      $("trackOrderLink").href = "suivi-commande.html?cmd=" + encodeURIComponent(res.orderNumber) + (res.trk ? "&k=" + encodeURIComponent(res.trk) : "");
+      try { if (res.trk) localStorage.setItem("mt_trk_" + String(res.orderNumber).toUpperCase(), res.trk); } catch (e) {}
       openOverlay("successOverlay");
       if (window.MTToast) MTToast.ok(t("orderSentToast"));
       resetOrder();
