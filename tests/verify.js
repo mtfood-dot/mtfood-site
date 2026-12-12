@@ -77,6 +77,14 @@ for (const f of pages) {
       showError(document.getElementById("errorBox"), "Test erreur"); await new Promise((r) => setTimeout(r, 50));
       out.toastErr = !!document.querySelector("#mtToast.show.err");
       await new Promise((r) => setTimeout(r, 2700)); out.toastGone = true;
+      window.apiGet = async (q) => {
+        if (q.action === "getPartnerDrinks") return { success: true, items: [{ sku: "BOI-1", nom: "Coca-Cola 33 cl", nom_ar: "", marque: "Coca-Cola", format: "33 cl", photo: "", prix: 80, prixDefaut: 80, disponible: true }, { sku: "BOI-2", nom: "Selecto 1 L", nom_ar: "", marque: "Hamoud", format: "1 L", photo: "", prix: 0, prixDefaut: 0, disponible: false }] };
+        return { success: true };
+      };
+      switchTab("drinks"); await new Promise((r) => setTimeout(r, 300));
+      out.drinksTab = CURRENT_TAB === "drinks" && !document.getElementById("panelDrinks").classList.contains("hidden");
+      out.drinksCards = document.querySelectorAll("#drList .item-card").length;
+      out.drinksPrice = !!document.querySelector("[data-dr-price='BOI-1']") && document.querySelector("[data-dr-price='BOI-1']").value === "80";
       switchTab("settings"); await new Promise((r) => setTimeout(r, 200)); out.settingsTab = CURRENT_TAB === "settings"; out.soundToggle = !!document.getElementById("soundToggle"); out.logoCard = !!document.getElementById("saveLogoBtn") && !!document.getElementById("logoPick");
       return out;
     });
@@ -87,6 +95,7 @@ for (const f of pages) {
     r.toastOk ? ok("bandeau vert de confirmation") : ko("bandeau de confirmation absent après un succès");
     r.toastErr ? ok("bandeau rouge d'erreur") : ko("bandeau d'erreur absent");
     r.soundToggle ? ok("réglage du son présent") : ko("réglage du son absent");
+    r.drinksTab && r.drinksCards === 2 && r.drinksPrice ? ok("onglet Boissons : 2 boissons, prix affiché") : ko("onglet Boissons : " + JSON.stringify([r.drinksTab, r.drinksCards, r.drinksPrice]));
     r.settingsTab ? ok("onglet Réglages s'ouvre") : ko("onglet Réglages sans effet");
     r.logoCard ? ok("Réglages : carte photo de profil") : ko("Réglages : carte photo de profil absente");
     p.__errs.length ? ko("erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("aucune erreur JS pendant le test");
