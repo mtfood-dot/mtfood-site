@@ -215,6 +215,14 @@
   .item-panel .og-pick{display:block;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--border);}
   .item-panel .og-pick small{display:block;color:var(--muted);margin-inline-start:26px;}
   .item-panel .pn-row{display:flex;gap:8px;margin-top:12px;}
+  .dr-search{width:100%;box-sizing:border-box;margin:10px 0 8px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;}
+  .dr-filters{display:flex;gap:8px;}
+  .dr-f.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+  .dr-card{display:flex;gap:10px;align-items:center;}
+  .dr-card img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#f3f5f8;flex:none;}
+  .dr-card .dr-info{flex:1;min-width:0;}
+  .dr-price{display:flex;align-items:center;gap:6px;margin-top:6px;}
+  .dr-price input{width:84px;padding:7px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
   .toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px;}
   .toggle-label{font-size:12.5px;font-weight:700;color:var(--muted);}
   .switch{position:relative;display:inline-block;width:44px;height:25px;flex-shrink:0;}
@@ -343,6 +351,9 @@ if ("serviceWorker" in navigator) {
       <button class="tab-btn" id="tabOptions" type="button">
         <span id="tabOptionsLabel">🍽️ Options</span>
       </button>
+      <button class="tab-btn" id="tabDrinks" type="button">
+        <span id="tabDrinksLabel">🥤 Boissons</span>
+      </button>
       <button class="tab-btn" id="tabBoost" type="button">
         <span id="tabBoostLabel">Publicité</span> <span class="count" id="countBoost" style="display:none">0</span>
       </button>
@@ -434,6 +445,16 @@ if ("serviceWorker" in navigator) {
         </div>
       </div>
       <div id="salesBody"></div>
+    </div>
+
+    <div id="panelDrinks" class="hidden">
+      <div class="card">
+        <h3 class="set-title" id="drTitle"></h3>
+        <p class="field-hint" id="drHint"></p>
+        <input type="search" id="drSearch" class="dr-search" autocomplete="off">
+        <div class="dr-filters"><button class="mini-btn dr-f active" id="drFAll" type="button"></button><button class="mini-btn dr-f" id="drFOn" type="button"></button></div>
+      </div>
+      <div id="drList"></div>
     </div>
 
     <div id="panelOptions" class="hidden">
@@ -578,6 +599,7 @@ const I18N = {
     tabMenuLabel: "Mon menu",
     tabLiveLabel: "En cours",
     tabOptionsLabel: "🍽️ Options",
+    tabDrinksLabel: "🥤 Boissons", drTitle: "Boissons", drHint: "Choisis les boissons que tu vends et fixe ton prix (DA). Une boisson sans prix ne peut pas être activée.", drSearch: "Rechercher (Coca, Selecto, Ifri…)", drAll: "Toutes", drOn: "Activées", drPrice: "Prix (DA)", drSave: "Enregistrer", drEmpty: "Aucune boisson trouvée.", drSaved: "Boisson mise à jour.", drNoPrice: "Indique un prix avant d'activer.", drFailed: "Impossible de mettre à jour la boisson.",
     optTitle: "Options des plats", optHint: "Pain, crudités, sauces, suppléments payants… Le client les choisit en commandant. Les prix en plus sont ajoutés au prix du plat.", optLblDish: "Plat",
     optNoDish: "Aucun plat dans ton menu.", optAddGroup: "+ Ajouter un groupe de choix", optGroupTitle: "Titre du groupe (ex. Choisissez votre sauce)", optGroupTitleAr: "Titre en arabe (facultatif)",
     optMin: "Minimum de choix (0 = facultatif)", optMax: "Maximum de choix", optChoiceName: "Nom du choix", optChoicePrice: "+ DA", optAddChoice: "+ Ajouter un choix", optRemoveGroup: "Supprimer ce groupe",
@@ -712,6 +734,7 @@ const I18N = {
     tabMenuLabel: "قائمتي",
     tabLiveLabel: "قيد التنفيذ",
     tabOptionsLabel: "🍽️ الخيارات",
+    tabDrinksLabel: "🥤 المشروبات", drTitle: "المشروبات", drHint: "اختر المشروبات التي تبيعها وحدّد سعرك (دج). لا يمكن تفعيل مشروب بدون سعر.", drSearch: "بحث (كوكا، سلكتو، إيفري…)", drAll: "الكل", drOn: "المفعّلة", drPrice: "السعر (دج)", drSave: "حفظ", drEmpty: "لا توجد مشروبات.", drSaved: "تم تحديث المشروب.", drNoPrice: "أدخل السعر قبل التفعيل.", drFailed: "تعذّر تحديث المشروب.",
     optTitle: "خيارات الأطباق", optHint: "الخبز، الخضر، الصلصات، الإضافات المدفوعة… يختارها الزبون عند الطلب. يُضاف سعر الإضافات إلى سعر الطبق.", optLblDish: "الطبق",
     optNoDish: "لا توجد أطباق في قائمتك.", optAddGroup: "+ إضافة مجموعة خيارات", optGroupTitle: "عنوان المجموعة (مثال: اختر الصلصة)", optGroupTitleAr: "العنوان بالعربية (اختياري)",
     optMin: "الحد الأدنى للاختيارات (0 = اختياري)", optMax: "الحد الأقصى للاختيارات", optChoiceName: "اسم الخيار", optChoicePrice: "+ دج", optAddChoice: "+ إضافة خيار", optRemoveGroup: "حذف هذه المجموعة",
@@ -895,6 +918,7 @@ function applyLanguage() {
   $("tabSalesLabel").textContent = t("tabSalesLabel");
   applySettingsLang();
   applyOptionsLang();
+  applyDrinksLang();
   document.querySelectorAll("[data-sales]").forEach(b => { b.textContent = t({ "1": "salesToday", "7": "sales7", "30": "sales30", "0": "salesAll" }[b.dataset.sales]); });
   if (typeof SALES_DATA !== "undefined" && SALES_DATA) renderSales();
   if (typeof renderShop === "function") renderShop();
@@ -1057,6 +1081,69 @@ $("shopToggle").addEventListener("change", async () => {
     else showError($("errorBox"), (d && d.error) || t("shopError"));
   } catch (e) { showError($("errorBox"), t("shopError")); }
   tg.disabled = false; renderShop();
+});
+
+/* ============================================================
+   BOISSONS : catalogue national, prix et disponibilité propres au restaurant
+   ============================================================ */
+let DR_ITEMS = [], DR_ONLY_ON = false;
+function applyDrinksLang() {
+  const m = { tabDrinksLabel: "tabDrinksLabel", drTitle: "drTitle", drHint: "drHint", drFAll: "drAll", drFOn: "drOn" };
+  Object.keys(m).forEach(id => { const el = $(id); if (el) el.textContent = t(m[id]); });
+  const s = $("drSearch"); if (s) s.placeholder = t("drSearch");
+  if (DR_ITEMS.length) renderDrinks();
+}
+async function loadDrinks() {
+  try {
+    const d = await apiGet({ action: "getPartnerDrinks", telephone: SESSION.telephone });
+    if (!d || !d.success) { showError($("errorBox"), (d && d.error) || t("drFailed")); return; }
+    DR_ITEMS = d.items || [];
+    renderDrinks();
+  } catch (e) { showError($("errorBox"), t("drFailed")); }
+}
+function renderDrinks() {
+  const q = ($("drSearch").value || "").trim().toLowerCase();
+  const list = DR_ITEMS.filter(i => (!DR_ONLY_ON || i.disponible) && (!q || (i.nom + " " + (i.nom_ar || "") + " " + i.marque).toLowerCase().indexOf(q) >= 0));
+  $("drFAll").classList.toggle("active", !DR_ONLY_ON);
+  $("drFOn").classList.toggle("active", DR_ONLY_ON);
+  if (!list.length) { $("drList").innerHTML = '<div class="empty-state">' + escapeHtml(t("drEmpty")) + '</div>'; return; }
+  $("drList").innerHTML = list.slice(0, 200).map(i => {
+    const nom = (LANG === "ar" && i.nom_ar) ? i.nom_ar : i.nom;
+    const img = i.photo ? '<img loading="lazy" alt="" src="' + escapeAttr(i.photo) + '">' : '';
+    return '<div class="item-card"><div class="dr-card">' + img + '<div class="dr-info"><div class="nom">' + escapeHtml(nom) + '</div>' +
+      '<div class="dr-price"><input type="number" inputmode="numeric" min="1" max="100000" step="1" data-dr-price="' + escapeAttr(i.sku) + '" value="' + (i.prix > 0 ? escapeAttr(i.prix) : "") + '" placeholder="' + escapeAttr(t("drPrice")) + '">' +
+      '<button class="mini-btn" type="button" data-dr-save="' + escapeAttr(i.sku) + '">' + escapeHtml(t("drSave")) + '</button></div></div>' +
+      '<label class="switch"><input type="checkbox" data-dr-toggle="' + escapeAttr(i.sku) + '"' + (i.disponible ? " checked" : "") + '><span class="slider"></span></label></div></div>';
+  }).join("");
+}
+async function drUpdate(sku, price, dispo, box) {
+  hideError($("errorBox")); hideSuccess($("successBox"));
+  try {
+    const p = { action: "setPartnerDrink", telephone: SESSION.telephone, sku: sku };
+    if (price !== null) p.prix = price;
+    if (dispo !== null) p.disponible = dispo ? "OUI" : "NON";
+    const d = await apiGet(p);
+    if (!d || !d.success) { showError($("errorBox"), (d && d.error) || t("drFailed")); await loadDrinks(); return; }
+    const it = DR_ITEMS.find(x => x.sku === sku);
+    if (it) { it.prix = d.prix; it.disponible = d.disponible; }
+    showSuccess($("successBox"), t("drSaved"));
+    renderDrinks();
+  } catch (e) { showError($("errorBox"), t("drFailed")); await loadDrinks(); }
+}
+$("drSearch").addEventListener("input", renderDrinks);
+$("drFAll").addEventListener("click", () => { DR_ONLY_ON = false; renderDrinks(); });
+$("drFOn").addEventListener("click", () => { DR_ONLY_ON = true; renderDrinks(); });
+$("drList").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-dr-save]"); if (!b) return;
+  const sku = b.getAttribute("data-dr-save"), inp = $("drList").querySelector('[data-dr-price="' + (window.CSS && CSS.escape ? CSS.escape(sku) : sku) + '"]');
+  drUpdate(sku, inp ? inp.value : "", null);
+});
+$("drList").addEventListener("change", ev => {
+  const c = ev.target.closest("[data-dr-toggle]"); if (!c) return;
+  const sku = c.getAttribute("data-dr-toggle"), inp = $("drList").querySelector('[data-dr-price="' + (window.CSS && CSS.escape ? CSS.escape(sku) : sku) + '"]');
+  const val = inp ? String(inp.value).trim() : "";
+  if (c.checked && !val) { c.checked = false; showError($("errorBox"), t("drNoPrice")); return; }
+  drUpdate(sku, val, c.checked);
 });
 
 /* ============================================================
@@ -1367,6 +1454,7 @@ $("tabBoost").addEventListener("click", () => switchTab("boost"));
 $("tabSales").addEventListener("click", () => switchTab("sales"));
 $("tabSettings").addEventListener("click", () => switchTab("settings"));
 $("tabOptions").addEventListener("click", () => switchTab("options"));
+$("tabDrinks").addEventListener("click", () => switchTab("drinks"));
 
 function switchTab(tab) {
   CURRENT_TAB = tab;
@@ -1387,6 +1475,9 @@ function switchTab(tab) {
   $("tabOptions").classList.toggle("active", tab === "options");
   $("panelOptions").classList.toggle("hidden", tab !== "options");
   if (tab === "options") loadOptions();
+  $("tabDrinks").classList.toggle("active", tab === "drinks");
+  $("panelDrinks").classList.toggle("hidden", tab !== "drinks");
+  if (tab === "drinks") loadDrinks();
   $("tabBoost").classList.toggle("active", tab === "boost");
   $("panelBoost").classList.toggle("hidden", tab !== "boost");
   hideError($("errorBox"));
