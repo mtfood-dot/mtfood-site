@@ -154,6 +154,7 @@ for (const f of pages) {
     });
     r.plus ? ok("icône + à la place du bouton Ajouter") : ko("menu.html : icône + absente ou ancien bouton encore présent " + (r.e || ""));
     r.sheet ? ok("le + ouvre la fiche (prix, livraison, note)") : ko("menu.html : la fiche plat ne s'ouvre pas ou est incomplète " + (r.e || ""));
+    { const src = fs.readFileSync(path.join(ROOT, "menu.html"), "utf8"); /ds-media/.test(src) && /dish-sheet\.has-photo\{display:grid/.test(src) && /classList\.toggle\("has-photo"/.test(src) ? ok("fiche plat large (photo à gauche sur ordinateur)") : ko("menu.html : fiche plat large (ds-media / has-photo) absente"); }
     r.noteSaved ? ok("la note est enregistrée sur la ligne du panier") : ko("menu.html : note non enregistrée");
     r.noteKept ? ok("le + de la carte conserve la note") : ko("menu.html : la note est perdue au changement de quantité");
     r.optBlocked ? ok("plat à options : choix obligatoire conservé") : ko("menu.html : plat à options ajoutable sans choix");
