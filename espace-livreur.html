@@ -457,6 +457,7 @@ const I18N = {
     readyYes: "🍽️ Prête : à récupérer au restaurant",
     ratingLine: "⭐ Ma note : {m} / 5 ({n} avis)", ratingNone: "⭐ Pas encore d'avis clients.",
     readyNo: "⏳ En préparation au restaurant",
+    notReadyErr: "Le restaurant n'a pas encore marqué la commande prête : ne pars pas avant « Prête ».",
     waitNoGo: "⏳ Ne pars pas avant « Prête » : le restaurant prépare encore la commande.",
     pickupCheck: "Au restaurant, annonce le n° de commande et le prénom du client : {n} · {p}",
     totalLabel: "Total",
@@ -534,6 +535,7 @@ const I18N = {
     readyYes: "🍽️ جاهز: يمكنك استلامه من المطعم",
     ratingLine: "⭐ تقييمي: {m} / 5 ({n} تقييم)", ratingNone: "⭐ لا توجد تقييمات بعد.",
     readyNo: "⏳ قيد التحضير في المطعم",
+    notReadyErr: "لم يضع المطعم علامة «جاهز» على الطلب بعد: لا تتحرك قبل ظهورها.",
     waitNoGo: "⏳ لا تتحرك قبل ظهور «جاهز»: المطعم لا يزال يحضّر الطلب.",
     pickupCheck: "في المطعم، قل رقم الطلب والاسم الأول للزبون: {n} · {p}",
     totalLabel: "المجموع",
@@ -1161,6 +1163,7 @@ async function onStep(numero, step, btn) {
   try {
     const d = await apiGet({ action: "driverStep", orderNumber: numero, step });
     if (d && d.success) { actOk("okStep"); await loadAll(true); }
+    else if (d && d.code === "not_ready") { actErr(t("notReadyErr")); await loadAll(true); }
     else actErr((d && d.error) || t("stepFail"));
   } catch (e) { actErr(t("stepFail")); }
   finally { btn.disabled = false; }
