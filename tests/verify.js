@@ -294,6 +294,34 @@ for (const f of pages) {
     await q.close();
   }
 
+  console.log("3j. Livreur : refus serveur « pas prête » (code not_ready)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "espace-livreur.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        let msgs = [], reloads = 0;
+        window.apiGet = async () => ({ success: false, code: "not_ready", error: "x" });
+        window.actErr = (m) => msgs.push(m); window.loadAll = async () => { reloads++; };
+        const btn = document.createElement("button");
+        await onStep("MT-1", "picked", btn);
+        out.fr = msgs.length === 1 && /ne pars pas avant/.test(msgs[0]) && reloads === 1 && btn.disabled === false;
+        LANG = "ar"; msgs = [];
+        await onStep("MT-1", "picked", btn);
+        out.ar = msgs.length === 1 && /لا تتحرك/.test(msgs[0]);
+        msgs = []; window.apiGet = async () => ({ success: false, error: "Autre erreur" });
+        await onStep("MT-1", "picked", btn);
+        out.other = msgs[0] === "Autre erreur";
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.fr ? ok("livreur : refus « pas prête » → message clair et rechargement") : ko("espace-livreur : not_ready FR " + JSON.stringify(r));
+    r.ar ? ok("livreur : message AR") : ko("espace-livreur : not_ready AR " + JSON.stringify(r));
+    r.other ? ok("livreur : les autres erreurs gardent leur message") : ko("espace-livreur : autre erreur " + JSON.stringify(r));
+    p.__errs.length ? ko("espace-livreur not_ready erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("espace-livreur sans erreur JS (not_ready)");
+    await p.close();
+  }
+
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
     const p = await newPage();
