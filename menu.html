@@ -1130,6 +1130,7 @@ const I18N = {
     chooseZone: "Merci de choisir une zone de livraison.",
     emptyCartErr: "Votre panier est vide.",
     sendError: "Erreur lors de l'envoi. Réessayez ou appelez-nous au ",
+    busyMsg: "Le service est très sollicité. Ta commande n'a pas été envoyée : appuie à nouveau sur Confirmer.",
     chooseZonePlaceholder: "— (choisir une zone)",
     genericError: "Erreur inconnue",
     networkError: "Erreur réseau",
@@ -1309,6 +1310,7 @@ const I18N = {
     chooseZone: "الرجاء اختيار منطقة التوصيل.",
     emptyCartErr: "سلتك فارغة.",
     sendError: "خطأ أثناء الإرسال. حاول مجددًا أو اتصل بنا على ",
+    busyMsg: "الخدمة مشغولة حاليًا. لم يتم إرسال طلبك: اضغط على تأكيد مرة أخرى.",
     chooseZonePlaceholder: "— (اختر منطقة)",
     genericError: "خطأ غير معروف",
     networkError: "خطأ في الشبكة",
@@ -3510,9 +3512,9 @@ function submitOrder() {
   /* Le serveur peut mettre plus de 15 s à répondre : délai long, puis un seul nouvel essai avec le même identifiant
      (le serveur reconnaît la commande déjà reçue et renvoie son numéro, sans doublon). */
   const orderParams = { action: "order", payload: JSON.stringify(payload), deferAfter: "1" };   // le serveur répond dès la commande enregistrée ; notification et copie Supabase partent au second appel (orderAfter)
-  jsonpRequest(orderParams, 40000)
+  orderRequest_(orderParams)
     .catch(e => {
-      if (e && !e.code && /Délai|réseau/i.test(e.message || "")) return new Promise(r => setTimeout(r, 1500)).then(() => jsonpRequest(orderParams, 40000));
+      if (e && !e.code && /Délai|réseau/i.test(e.message || "")) return new Promise(r => setTimeout(r, 1500)).then(() => orderRequest_(orderParams));
       throw e;
     })
     .then(res => {
@@ -3559,6 +3561,9 @@ function submitOrder() {
         if (PROMO) applyPromo(true);
         loadMenu();
         showCheckoutError(err.serverMsg || t("sendError") + CONFIG.PHONE_DISPLAY + ".", true);
+      } else if (code === "busy") {
+        // Serveur occupé : la commande n'a PAS été enregistrée ; on garde le même identifiant, le client peut simplement réessayer sans doublon
+        showCheckoutError(t("busyMsg"), true);
       } else if (code === "gps_required" || code === "out_of_zone") {
         ORDER_REQUEST_ID = "";
         refreshQuote();
@@ -3568,7 +3573,7 @@ function submitOrder() {
         showCheckoutError(err.serverMsg || t("sendError") + CONFIG.PHONE_DISPLAY + ".", true);
       } else {
         // Message précis du serveur s'il y en a un (sinon erreur réseau : message générique)
-        if (err && err.serverMsg) ORDER_REQUEST_ID = "";
+        if (err && err.serverMsg && !/Erreur serveur/i.test(err.serverMsg)) ORDER_REQUEST_ID = "";   // erreur générique : on garde l'identifiant (le serveur renvoie la commande déjà reçue, sans doublon)
         showCheckoutError((err && err.serverMsg) || t("sendError") + CONFIG.PHONE_DISPLAY + ".", true);
       }
       console.error(err);
@@ -3577,6 +3582,16 @@ function submitOrder() {
       btn.textContent = t("confirmOrder");
       updateConfirmState();
     });
+}
+
+/* Envoi de la commande : si le serveur répond « occupé », on réessaie jusqu'à 2 fois avec le MÊME identifiant (aucun doublon possible) */
+async function orderRequest_(params) {
+  let res = await jsonpRequest(params, 40000);
+  for (let i = 0; i < 2 && res && res.success === false && res.code === "busy"; i++) {
+    await new Promise(r => setTimeout(r, 2500 + i * 1500));
+    res = await jsonpRequest(params, 40000);
+  }
+  return res;
 }
 
 function buildWhatsAppLink(orderNumber, p) {

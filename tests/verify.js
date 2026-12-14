@@ -223,6 +223,32 @@ for (const f of pages) {
     await p.close();
   }
 
+  console.log("3h. Commande : rejeu automatique si le serveur est occupé");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "menu.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        const realTimeout = window.setTimeout; window.setTimeout = (f) => realTimeout(f, 0);
+        let calls = [], seq = [{ success: false, code: "busy" }, { success: false, code: "busy" }, { success: true, orderNumber: "MT-TEST" }];
+        window.jsonpRequest = async (params) => { calls.push(params); return seq[Math.min(calls.length - 1, seq.length - 1)]; };
+        const res = await orderRequest_({ action: "order", payload: "{\"requestId\":\"r1\"}" });
+        out.ok = res.success === true && calls.length === 3 && calls.every(c => c === calls[0] || c.payload === calls[0].payload);
+        calls = []; seq = [{ success: false, code: "busy" }];
+        const res2 = await orderRequest_({ action: "order", payload: "x" });
+        out.giveUp = res2.code === "busy" && calls.length === 3;
+        out.msgFr = /sollicit/.test(t("busyMsg")); LANG = "ar"; out.msgAr = /مشغولة/.test(t("busyMsg"));
+        window.setTimeout = realTimeout;
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.ok ? ok("commande : 2 « occupé » puis succès avec le même identifiant (3 envois)") : ko("menu.html : rejeu occupé " + JSON.stringify(r));
+    r.giveUp ? ok("commande : après 3 « occupé », le client reçoit le message (aucun envoi infini)") : ko("menu.html : abandon occupé " + JSON.stringify(r));
+    r.msgFr && r.msgAr ? ok("commande : message « service occupé » FR et AR") : ko("menu.html : message occupé " + JSON.stringify(r));
+    p.__errs.length ? ko("menu.html occupé erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("rejeu occupé sans erreur JS");
+    await p.close();
+  }
+
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
     const p = await newPage();
