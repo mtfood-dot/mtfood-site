@@ -177,6 +177,8 @@
   .order-card .ready-badge{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin:2px 0 6px;}
   .order-card .ready-badge.yes{background:#e5f6ea;color:var(--green,#1a7d3a);}
   .order-card .ready-badge.no{background:#f1f3f7;color:#667085;}
+  .order-card .nogo{background:#fff4e0;color:#7a4a00;border:1.5px solid #f0b34a;border-radius:10px;padding:8px 11px;margin:2px 0 8px;font-size:13px;font-weight:800;line-height:1.5;}
+  .order-card .pickcheck{background:#e8eef6;color:#0e3b78;border-radius:10px;padding:8px 11px;margin:2px 0 8px;font-size:13px;font-weight:800;line-height:1.5;}
   .order-card .zone-badge{display:inline-block;background:var(--blue-100);color:var(--blue-700);
     font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:6px;}
   .order-card .actions{display:flex;gap:8px;margin-top:10px;}
@@ -455,6 +457,8 @@ const I18N = {
     readyYes: "🍽️ Prête : à récupérer au restaurant",
     ratingLine: "⭐ Ma note : {m} / 5 ({n} avis)", ratingNone: "⭐ Pas encore d'avis clients.",
     readyNo: "⏳ En préparation au restaurant",
+    waitNoGo: "⏳ Ne pars pas avant « Prête » : le restaurant prépare encore la commande.",
+    pickupCheck: "Au restaurant, annonce le n° de commande et le prénom du client : {n} · {p}",
     totalLabel: "Total",
     tabEarnLabel: "💰 Gains", online: "🟢 En ligne", offline: "🔴 Hors ligne",
     offlineMsg: "Tu es hors ligne : aucune nouvelle commande ne t'est proposée. Passe « En ligne » quand tu es prêt.",
@@ -530,6 +534,8 @@ const I18N = {
     readyYes: "🍽️ جاهز: يمكنك استلامه من المطعم",
     ratingLine: "⭐ تقييمي: {m} / 5 ({n} تقييم)", ratingNone: "⭐ لا توجد تقييمات بعد.",
     readyNo: "⏳ قيد التحضير في المطعم",
+    waitNoGo: "⏳ لا تتحرك قبل ظهور «جاهز»: المطعم لا يزال يحضّر الطلب.",
+    pickupCheck: "في المطعم، قل رقم الطلب والاسم الأول للزبون: {n} · {p}",
     totalLabel: "المجموع",
     tabEarnLabel: "💰 الأرباح", online: "🟢 متصل", offline: "🔴 غير متصل",
     offlineMsg: "أنت غير متصل: لن تصلك طلبات جديدة. اضغط « متصل » عندما تكون جاهزًا.",
@@ -1084,6 +1090,9 @@ function progressHtml_(o) {
   const e = Number(o.etape) || 0, labels = ["stAccepted", "stResto", "stPicked", "stDelivered"];
   return `<div class="progress">${labels.map((k, i) => `<div class="st ${i <= e ? "done" : ""} ${i === e + 1 ? "cur" : ""}"><div class="dot">${i <= e ? "✓" : ""}</div>${escapeHtml(t(k))}</div>`).join("")}</div>`;
 }
+function firstName_(full) {
+  return String(full || "").trim().split(/\s+/)[0] || "";
+}
 function orderCardHtml(o, kind) {
   const telHref = "tel:" + fmtPhone(o.telephone).replace(/[^0-9+]/g, "");
   // Le livreur ne peut appeler le client qu'après avoir confirmé la récupération de la commande (étape 2).
@@ -1103,6 +1112,7 @@ function orderCardHtml(o, kind) {
         <div class="total">${escapeHtml(String(o.total || 0))} DA</div>
       </div>
       ${typeof o.prete === "boolean" ? `<div class="ready-badge ${o.prete ? "yes" : "no"}">${escapeHtml(t(o.prete ? "readyYes" : "readyNo"))}</div>` : ""}
+      ${kind === "mine" && (Number(o.etape) || 0) < 2 ? (o.prete === false ? `<div class="nogo">${escapeHtml(t("waitNoGo"))}</div>` : `<div class="pickcheck">${escapeHtml(t("pickupCheck").replace("{n}", String(o.numero || "")).replace("{p}", firstName_(o.client)))}</div>`) : ""}
       <div class="meta"><b>${escapeHtml(o.numero || "")}</b> · ${escapeHtml(o.horodatage || "")}</div>
       <div class="addr">📍 ${escapeHtml(o.adresse || "")}</div>
       ${o.notes ? `<div class="cnote">${escapeHtml(t("clientNote"))} ${escapeHtml(o.notes)}</div>` : ""}

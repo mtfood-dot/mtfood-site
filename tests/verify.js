@@ -249,6 +249,51 @@ for (const f of pages) {
     await p.close();
   }
 
+  console.log("3i. Retrait (B0) : « ne pars pas avant Prête » et contrôle n° + prénom");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "espace-livreur.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const out = {};
+      try {
+        const base = { numero: "MT-123", client: "Samira Benali", total: 900, zone: "Meftah", adresse: "x", articles: "1 x Pizza", etape: 0, telephone: "0555123456" };
+        const h1 = orderCardHtml(Object.assign({}, base, { prete: false }), "mine");
+        out.nogo = /class="nogo"/.test(h1) && !/class="pickcheck"/.test(h1) && /disabled/.test(h1);
+        const h2 = orderCardHtml(Object.assign({}, base, { prete: true }), "mine");
+        out.check = /class="pickcheck"/.test(h2) && h2.indexOf("MT-123 · Samira") >= 0 && !/class="pickcheck">[^<]*Benali/.test(h2) && /data-step="picked"/.test(h2);
+        const h3 = orderCardHtml(Object.assign({}, base, { prete: true, etape: 2 }), "mine");
+        out.after = !/class="nogo"|class="pickcheck"/.test(h3);
+        const h4 = orderCardHtml(Object.assign({}, base, { prete: false }), "available");
+        out.avail = !/class="nogo"|class="pickcheck"/.test(h4);
+        out.fr = /Ne pars pas avant/.test(t("waitNoGo")); LANG = "ar"; out.ar = /جاهز/.test(t("waitNoGo")) && /\{n\}/.test(t("pickupCheck"));
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.nogo ? ok("livreur : pas prête → message « ne pars pas avant Prête », retrait bloqué") : ko("espace-livreur : message non prête " + JSON.stringify(r));
+    r.check ? ok("livreur : prête → consigne n° de commande + prénom seulement (pas le nom complet)") : ko("espace-livreur : contrôle n° + prénom " + JSON.stringify(r));
+    r.after && r.avail ? ok("livreur : aucun de ces messages après récupération ni sur les commandes à prendre") : ko("espace-livreur : messages hors contexte " + JSON.stringify(r));
+    r.fr && r.ar ? ok("livreur : textes FR et AR") : ko("espace-livreur : textes FR/AR " + JSON.stringify(r));
+    p.__errs.length ? ko("espace-livreur retrait erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("espace-livreur sans erreur JS (retrait)");
+    await p.close();
+    const q = await newPage(); await q.goto("file://" + path.join(ROOT, "espace-partenaire.html")); await q.waitForTimeout(500);
+    const r2 = await q.evaluate(() => {
+      const out = {};
+      try {
+        const o = { numero: "MT-123", client: "Samira Benali", statut: "En livraison", etape: 1, prete: true, articles: "1 x Pizza", total: 900, heure: Date.now() };
+        const h = liveCardHtml(o, false);
+        out.show = /class="handover"/.test(h) && h.indexOf("MT-123 · Samira") >= 0;
+        out.notReady = !/class="handover"/.test(liveCardHtml(Object.assign({}, o, { prete: false }), false));
+        out.picked = !/class="handover"/.test(liveCardHtml(Object.assign({}, o, { etape: 2 }), false));
+        out.new = !/class="handover"/.test(liveCardHtml(Object.assign({}, o, { statut: "À confirmer" }), false));
+        out.fr = /prénom/.test(t("liveHandover")); LANG = "ar"; out.ar = /الاسم الأول/.test(t("liveHandover"));
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r2.show && r2.notReady && r2.picked && r2.new ? ok("partenaire : consigne de remise (n° + prénom) seulement quand prête et avant récupération") : ko("espace-partenaire : consigne de remise " + JSON.stringify(r2));
+    r2.fr && r2.ar ? ok("partenaire : consigne FR et AR") : ko("espace-partenaire : textes FR/AR " + JSON.stringify(r2));
+    q.__errs.length ? ko("espace-partenaire remise erreurs JS : " + q.__errs.slice(0, 2).join(" | ")) : ok("espace-partenaire sans erreur JS (remise)");
+    await q.close();
+  }
+
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
     const p = await newPage();
