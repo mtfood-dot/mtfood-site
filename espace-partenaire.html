@@ -247,6 +247,7 @@
   .tab-btn .count.alert{background:var(--danger,#c62828);color:#fff;animation:pulse 1.2s infinite;}
   @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
   .live-card{border-width:2px;}
+  .live-card .handover{background:#e8eef6;color:#0e3b78;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:13px;font-weight:800;line-height:1.5;}
   .live-card.new{border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(247,181,0,.18);}
   .live-card .st{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;}
   .live-card .st.new{background:var(--gold-100);color:var(--blue-900);}
@@ -637,6 +638,7 @@ const I18N = {
     liveDone: "Cette commande a déjà été traitée.",
     liveNotes: "Remarque du client :",
     liveClient: "Client",
+    liveHandover: "À la remise du sac : vérifie le n° de commande et le prénom du client : {n} · {p}",
     alertSetupText: "Active le son et les notifications pour être prévenu de chaque nouvelle commande, même application fermée.",
     alertSetupBtn: "Activer les alertes",
     alertIosHint: "Sur iPhone, installe d'abord l'application (Partager → Sur l'écran d'accueil) pour recevoir les notifications.",
@@ -772,6 +774,7 @@ const I18N = {
     liveDone: "تمت معالجة هذا الطلب مسبقًا.",
     liveNotes: "ملاحظة الزبون:",
     liveClient: "الزبون",
+    liveHandover: "عند تسليم الكيس: تحقق من رقم الطلب والاسم الأول للزبون: {n} · {p}",
     alertSetupText: "فعّل الصوت والإشعارات لتصلك كل طلبية جديدة، حتى والتطبيق مغلق.",
     alertSetupBtn: "تفعيل التنبيهات",
     alertIosHint: "على الآيفون، ثبّت التطبيق أولًا (مشاركة ← إضافة إلى الشاشة الرئيسية) لتلقي الإشعارات.",
@@ -1873,6 +1876,7 @@ function liveCardHtml(o, isFresh) {
       </div>
       <div class="meta">${escapeHtml(t("liveClient"))} : ${escapeHtml(o.client || "")}</div>
       <div class="articles">${escapeHtml(String(o.articles || "").split(" | ").join("\n")).replace(/\n/g, "<br>")}</div>
+      ${(o.statut === "En attente" || o.statut === "En livraison") && o.prete && !(isFinite(et) && et >= 2) ? `<div class="handover">${escapeHtml(t("liveHandover").replace("{n}", String(o.numero || "")).replace("{p}", String(o.client || "").trim().split(/\s+/)[0] || ""))}</div>` : ""}
       ${o.notes ? `<div class="notes">${escapeHtml(t("liveNotes"))} ${escapeHtml(o.notes)}</div>` : ""}
       ${o.statut === "À confirmer" ? `<div class="live-actions">
         <button type="button" class="acc" data-acc="${num}">${escapeHtml(t("liveAccept"))}</button>
