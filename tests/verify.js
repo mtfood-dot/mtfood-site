@@ -163,6 +163,38 @@ for (const f of pages) {
   }
 
   /* 3c. Bandeaux sur les autres pages */
+  console.log("3f. Menu client (panier clair : photo, quantité, prix de ligne, Ajouter des articles)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "menu.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        MENU.push({ id: "P1", nom: "Plat photo", prix: 850, partenaire: "R", categories: "Poulet", disponible: "OUI", photo: "https://example.invalid/a.jpg" });
+        MENU.push({ id: "P2", nom: "Plat sans photo", prix: 37, partenaire: "R", categories: "Poulet", disponible: "OUI" });
+        changeQty("P1", 1); changeQty("P1", 1); changeQty("P2", 1);
+        renderCartLines();
+        const lines = document.querySelectorAll("#cartLines .cart-line");
+        out.n = lines.length;
+        out.media = document.querySelectorAll("#cartLines .cl-media .qty-stepper").length;
+        out.total1 = (lines[0].querySelector(".cl-total") || {}).textContent;
+        out.unit1 = !!lines[0].querySelector(".cl-unit");
+        out.unit2 = !!lines[1].querySelector(".cl-unit");
+        out.bg = lines[0].querySelector(".cl-media").style.backgroundImage.indexOf("example.invalid") >= 0;
+        out.addMore = !!document.getElementById("cartAddMoreBtn") && document.getElementById("cartAddMoreBtn").getAttribute("data-close") === "cartOverlay";
+        document.querySelector("#cartLines [data-inc2]").click();
+        out.after = (document.querySelector("#cartLines .cl-total") || {}).textContent;
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.n === 2 && r.media === 2 ? ok("panier : 2 lignes, quantité sur la photo") : ko("menu.html panier : lignes/quantité " + JSON.stringify(r));
+    /1700/.test(r.total1 || "") && r.unit1 && !r.unit2 ? ok("panier : total de ligne (1700 DA) et détail 2 × 850 DA seulement si quantité > 1") : ko("menu.html panier : prix de ligne " + JSON.stringify(r));
+    r.bg ? ok("panier : photo du plat affichée") : ko("menu.html panier : photo absente");
+    r.addMore ? ok("panier : bouton Ajouter des articles") : ko("menu.html panier : bouton Ajouter des articles absent");
+    /2550/.test(r.after || "") ? ok("panier : le + met à jour le total de ligne") : ko("menu.html panier : le + ne met pas à jour " + JSON.stringify(r));
+    p.__errs.length ? ko("menu.html panier erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("panier sans erreur JS");
+    await p.close();
+  }
+
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
     const p = await newPage();
