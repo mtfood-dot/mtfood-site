@@ -195,6 +195,34 @@ for (const f of pages) {
     await p.close();
   }
 
+  console.log("3g. Inscription client (case de consentement D-19)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "inscription.html")); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        out.box = !!document.getElementById("consent") && document.getElementById("consent").type === "checkbox" && !document.getElementById("consent").checked;
+        out.link = (document.getElementById("privLink") || {}).getAttribute("href");
+        let called = 0; const orig = window.apiGet; window.apiGet = async () => { called++; return { success: false, error: "x" }; };
+        document.getElementById("fPrenom").value = "A"; document.getElementById("fNom").value = "B";
+        document.getElementById("fIdentifier").value = "a-b@example.invalid"; document.getElementById("fPassword").value = "Motdepasse1"; document.getElementById("fPassword2").value = "Motdepasse1";
+        await doSignup();
+        out.blocked = called === 0; out.msg = document.getElementById("signupError").classList.contains("show");
+        document.getElementById("consent").checked = true; await doSignup();
+        out.passed = called === 1;
+        LANG = "ar"; applyLang(); out.ar = /أوافق/.test(document.getElementById("consentTxt").textContent);
+      } catch (e) { out.e = String(e); }
+      return out;
+    });
+    r.box ? ok("inscription : case de consentement décochée par défaut") : ko("inscription.html : case absente/cochée " + JSON.stringify(r));
+    r.link === "confidentialite.html" ? ok("inscription : lien vers la politique de confidentialité") : ko("inscription.html : lien confidentialité " + JSON.stringify(r));
+    r.blocked && r.msg ? ok("inscription : sans case cochée, aucune requête envoyée + message") : ko("inscription.html : inscription possible sans consentement " + JSON.stringify(r));
+    r.passed ? ok("inscription : case cochée, la demande part") : ko("inscription.html : la demande ne part pas " + JSON.stringify(r));
+    r.ar ? ok("inscription : texte de consentement en arabe") : ko("inscription.html : texte arabe absent");
+    p.__errs.length ? ko("inscription.html erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("inscription sans erreur JS");
+    await p.close();
+  }
+
   console.log("3c. Livreur, espace client, admin (bandeaux)");
   for (const f of ["espace-livreur.html", "espace-client.html", "espace-admin.html"]) {
     const p = await newPage();
