@@ -204,10 +204,10 @@ async function loadOrders(){
 function orderCardHtml(o, isHistory){
   const st = STATUS_MAP[o.statut] || { cls: "status-attente", key: "statusAttente" };
   const trackBtn = !isHistory
-    ? '<a class="btn-track" href="suivi-commande.html?cmd=' + encodeURIComponent(o.numero) + '">' + t("btnTrack") + '</a>'
+    ? '<a class="btn-track" href="suivi-commande.html?cmd=' + encodeURIComponent(o.numero) + (o.trk ? '&k=' + encodeURIComponent(o.trk) : '') + '">' + t("btnTrack") + '</a>'
     : "";
   const reorderBtn = isHistory
-    ? '<button class="btn-reorder" type="button" onclick="reorder(\'' + esc(o.numero) + '\')">' + t("btnReorder") + '</button>'
+    ? '<button class="btn-reorder" type="button" data-numero="' + esc(o.numero) + '" onclick="reorder(this.dataset.numero)">' + t("btnReorder") + '</button>'
     : "";
   return '<div class="order-card">' +
     '<div class="row1"><div class="numero">#' + esc(o.numero) + '</div><div class="total">' + esc(o.total) + ' DA</div></div>' +
