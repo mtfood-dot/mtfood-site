@@ -1574,6 +1574,14 @@ $("langToggle").addEventListener("click", () => {
 /* ============================================================
    APPEL API
    ============================================================ */
+/* Identifiant d'appareil (aléatoire, local) : limite les essais de mot de passe par appareil côté serveur */
+function adminDeviceId_() {
+  try {
+    let d = localStorage.getItem("mt_admin_dev");
+    if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""); localStorage.setItem("mt_admin_dev", d); }
+    return d;
+  } catch (e) { return ""; }
+}
 async function apiGet(params) {
   // Envoi en POST : mots de passe et codes PIN ne passent plus dans l'URL.
   const res = await fetch(CONFIG.API_URL, {
@@ -1625,7 +1633,7 @@ async function doLogin() {
   $("loginBtn").disabled = true;
   $("loginBtn").textContent = "...";
   try {
-    const data = await apiGet({ action: "adminLogin", password: password });
+    const data = await apiGet({ action: "adminLogin", password: password, deviceId: adminDeviceId_() });
     if (data.success) {
       // On ne garde plus le mot de passe : seulement un jeton de 12 h (ancien serveur sans jeton : on garde le comportement précédent)
       SESSION_PASSWORD = data.token || password;
