@@ -27,5 +27,14 @@
     }
     return res;
   }
-  window.MTSession = { get: get, set: set, clear: clear, withToken: withToken, handle: handle, expired: expired };
+  /* Appel avec jeton : toujours en POST (le serveur refuse un jeton passé dans l'adresse). */
+  function post(url, params, timeoutMs) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 30000) : null;
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(params), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) { var d; try { d = JSON.parse(txt); } catch (e) { throw new Error("Réponse invalide du serveur"); } return handle(d); })
+      .then(function (d) { if (timer) clearTimeout(timer); return d; }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  window.MTSession = { get: get, set: set, clear: clear, withToken: withToken, handle: handle, expired: expired, post: post };
 })();

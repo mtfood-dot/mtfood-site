@@ -423,6 +423,15 @@ for (const f of pages) {
     await p.close();
   }
 
+  /* 3k-bis. Le jeton ne passe JAMAIS dans l'adresse : appels avec jeton en POST (le serveur refuse un jeton en GET) */
+  {
+    const cs = fs.readFileSync(path.join(ROOT, "client-session.js"), "utf8");
+    /method: "POST"/.test(cs) && /post: post/.test(cs) ? ok("client-session : appels avec jeton en POST") : ko("client-session : pas de POST pour le jeton");
+    const mh = fs.readFileSync(path.join(ROOT, "menu.html"), "utf8");
+    /MTSession\.post\(CONFIG\.API_URL, withTok/.test(mh) ? ok("menu : commande et appels avec jeton en POST") : ko("menu : jeton encore envoyé en GET");
+    const ec = fs.readFileSync(path.join(ROOT, "espace-client.html"), "utf8");
+    /MTSession\.post\(CONFIG\.API_URL, wt/.test(ec) ? ok("espace-client : appels avec jeton en POST") : ko("espace-client : jeton encore envoyé en GET");
+  }
   /* 3k. Sessions clients (L-10) : jeton joint aux appels, renouvelé, session refusée => reconnexion */
   console.log("3k. Sessions clients (jeton)");
   {
