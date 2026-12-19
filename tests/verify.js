@@ -372,6 +372,57 @@ for (const f of pages) {
     await p.close();
   }
 
+  /* 3f. Admin : centre de supervision (son à chaque nouvelle commande, mode NOC) */
+  console.log("3f. Admin (supervision : nouvelle commande, mode NOC)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "espace-admin.html")); await p.waitForTimeout(400);
+    const r = await p.evaluate(async () => {
+      const out = {};
+      try {
+        out.soundDefault = LIVE_SOUND === true;
+        let newBeeps = 0, lateBeeps = 0;
+        window.liveBeepNew = () => { newBeeps++; }; window.liveBeep = () => { lateBeeps++; };
+        const mk = (n, stage, ageMin) => ({ numero: n, statut: stage === "restaurant" ? "À confirmer" : (stage === "driver" ? "En attente" : "En livraison"), _stage: stage, _t0: Date.now() - ageMin * 60000, _restaurant: "Resto test", _exact: true, total: 1000, nom: "Client", telephone: "0555000000", adresse: "Adresse" });
+        document.getElementById("liveView").classList.remove("hidden");
+        LIVE_SEEN = null; LIVE_FEED = []; LIVE_ORDERS = [mk("MT-OLD1", "restaurant", 1)]; renderLive();
+        out.firstSilent = newBeeps === 0;
+        LIVE_ORDERS = [mk("MT-OLD1", "restaurant", 1), mk("MT-NEW1", "restaurant", 0)]; renderLive();
+        out.newBeep = newBeeps === 1;
+        out.banner = !document.getElementById("liveBanner").classList.contains("hidden") && /MT-NEW1/.test(document.getElementById("liveBanner").textContent);
+        out.feedNew = LIVE_FEED.some((e) => e.kind === "new" && /MT-NEW1/.test(e.text));
+        renderLive(); out.noDouble = newBeeps === 1;
+        LIVE_SOUND = false; LIVE_ORDERS.push(mk("MT-NEW2", "restaurant", 0)); renderLive(); out.mute = newBeeps === 1; LIVE_SOUND = true;
+        LIVE_ORDERS = [mk("MT-A", "restaurant", 11), mk("MT-B", "driver", 1), mk("MT-C", "delivery", 5)];
+        liveSetNoc(true);
+        out.noc = document.getElementById("liveView").classList.contains("noc") && document.querySelectorAll("#listLive .noc-col").length === 3;
+        out.kpi = document.querySelectorAll("#nocKpis .noc-kpi").length === 6;
+        out.crit = !!document.querySelector("#nocKpis .noc-kpi.crit") && LIVE_FEED.some((e) => e.kind === "crit" && /MT-A/.test(e.text));
+        out.clock = /^\d\d:\d\d:\d\d$/.test(document.getElementById("nocClock").textContent);
+        out.audioWarn = !document.getElementById("liveAudioWarn").classList.contains("hidden");
+        liveSetNoc(false);
+        out.exit = !document.getElementById("liveView").classList.contains("noc") && document.querySelectorAll("#listLive .noc-col").length === 0;
+        out.ar = (() => { LANG = "ar"; liveApplyLang(); const ok = /[\u0600-\u06FF]/.test(document.getElementById("liveNocBtn").textContent); LANG = "fr"; liveApplyLang(); return ok; })();
+      } catch (e) { out.e = String(e && e.stack || e); }
+      return out;
+    });
+    r.soundDefault ? ok("supervision : son activé par défaut") : ko("supervision : son coupé par défaut " + (r.e || ""));
+    r.firstSilent ? ok("supervision : pas de sonnerie au premier chargement") : ko("supervision : sonnerie au premier chargement " + (r.e || ""));
+    r.newBeep ? ok("supervision : sonnerie à la nouvelle commande") : ko("supervision : pas de sonnerie à la nouvelle commande " + (r.e || ""));
+    r.banner ? ok("supervision : bandeau « nouvelle commande »") : ko("supervision : bandeau absent");
+    r.feedNew ? ok("supervision : journal des événements") : ko("supervision : journal vide");
+    r.noDouble ? ok("supervision : pas de double sonnerie") : ko("supervision : double sonnerie");
+    r.mute ? ok("supervision : son coupé respecté") : ko("supervision : sonne malgré le son coupé");
+    r.noc ? ok("supervision : mode NOC avec 3 colonnes") : ko("supervision : mode NOC / colonnes absents " + (r.e || ""));
+    r.kpi ? ok("supervision : 6 indicateurs") : ko("supervision : indicateurs absents");
+    r.crit ? ok("supervision : retard rouge signalé (tuile + journal)") : ko("supervision : retard rouge non signalé");
+    r.clock ? ok("supervision : horloge") : ko("supervision : horloge absente");
+    r.audioWarn ? ok("supervision : avertissement son bloqué") : ko("supervision : pas d'avertissement son bloqué");
+    r.exit ? ok("supervision : sortie du mode NOC") : ko("supervision : sortie du mode NOC impossible");
+    r.ar ? ok("supervision : libellés en arabe") : ko("supervision : libellés arabes absents");
+    p.__errs.length ? ko("espace-admin erreurs JS : " + p.__errs.slice(0, 2).join(" | ")) : ok("espace-admin sans erreur JS (supervision)");
+    await p.close();
+  }
+
   /* 4. Cache hors-ligne : sw.js doit changer à chaque modification des pages */
   console.log("4. Service worker (version du cache)");
   try {
