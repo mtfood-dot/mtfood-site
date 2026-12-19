@@ -140,6 +140,69 @@
   .live-unverified{margin-top:8px;background:#E8EEF6;border:1.5px solid #C3D3EA;color:#1553A4;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
   .live-issue{margin-top:8px;background:#FEF3D4;border:1.5px solid #F7B500;color:#263238;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;}
   .live-journal{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--border);padding-top:6px;line-height:1.7;}
+  /* Alerte son bloqué + bandeau « nouvelle commande » (visibles hors mode supervision aussi) */
+  .live-audio-warn{background:#FEF3D4;border:1.5px solid #F7B500;color:#263238;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px;cursor:pointer;}
+  .live-banner{background:#263238;color:#fff;border-inline-start:8px solid #F7B500;border-radius:10px;padding:12px 16px;font-size:16px;font-weight:800;margin-bottom:10px;animation:nocFlash 1s ease-in-out 6;}
+  @keyframes nocFlash{0%,100%{background:#263238;}50%{background:#1553A4;}}
+  #nocHead,#nocKpis,#nocFeedWrap{display:none;}
+  /* Centre de supervision (mode NOC) : fond anthracite, grandes tuiles, colonnes par étape, journal à droite */
+  #liveView.noc{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"head head" "bar bar" "warn warn" "banner banner" "kpi kpi" "pend pend" "board feed";
+    gap:12px;background:#263238;color:#e8eef2;padding:14px 18px;min-height:100vh;align-content:start;overflow:auto;}
+  #liveView.noc.hidden{display:none;}
+  #liveView.noc .live-bar{grid-area:bar;margin:0;}
+  #liveView.noc .live-note{display:none;}
+  #liveView.noc #liveAudioWarn{grid-area:warn;margin:0;}
+  #liveView.noc #liveBanner{grid-area:banner;margin:0;}
+  #liveView.noc #pendingAccounts{grid-area:pend;}
+  #liveView.noc .live-chip{background:#1e282d;border-color:#46565e;color:#e8eef2;}
+  #liveView.noc .live-chip.active{background:#F7B500;border-color:#F7B500;color:#263238;}
+  #liveView.noc .live-updated{color:#aab7bf;}
+  #liveView.noc #nocHead{grid-area:head;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:2px solid #F7B500;padding-bottom:10px;}
+  #nocHead .noc-title{font-size:22px;font-weight:800;letter-spacing:.4px;color:#fff;}
+  #nocHead .noc-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#8fe3a8;}
+  #nocHead .noc-status.lost{color:#ff8a7e;}
+  #nocHead .noc-dot{width:12px;height:12px;border-radius:50%;background:#2ecc71;animation:livePulse 1.6s ease-in-out infinite;}
+  #nocHead .noc-status.lost .noc-dot{background:#ff6b5e;}
+  #nocHead .noc-clock{margin-inline-start:auto;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:#F7B500;}
+  #liveView.noc #nocKpis{grid-area:kpi;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .noc-kpi{background:#1e282d;border:1px solid #46565e;border-top:5px solid #1553A4;border-radius:10px;padding:10px 14px;}
+  .noc-kpi .v{font-size:38px;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;}
+  .noc-kpi .l{font-size:12.5px;font-weight:700;color:#aab7bf;margin-top:2px;}
+  .noc-kpi.warn{border-top-color:#f7d046;}
+  .noc-kpi.late{border-top-color:#ff9a3c;}
+  .noc-kpi.crit{border-top-color:#ff6b5e;}
+  .noc-kpi.crit .v{color:#ff8a7e;}
+  #liveView.noc #listLive{grid-area:board;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;}
+  #liveView.noc #nocFeedWrap{grid-area:feed;display:block;background:#1e282d;border:1px solid #46565e;border-radius:10px;padding:12px;max-height:calc(100vh - 260px);overflow:auto;}
+  .noc-col{min-width:0;}
+  .noc-col-h{display:flex;justify-content:space-between;align-items:center;background:#1e282d;border:1px solid #46565e;border-top:5px solid #1553A4;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:16px;font-weight:800;color:#fff;}
+  .noc-col-h .n{background:#F7B500;color:#263238;border-radius:999px;min-width:30px;text-align:center;padding:2px 10px;font-size:16px;}
+  .noc-empty{color:#aab7bf;text-align:center;padding:18px 8px;font-size:14px;border:1px dashed #46565e;border-radius:10px;}
+  #nocFeedWrap h3{margin:0 0 8px;font-size:15px;color:#F7B500;letter-spacing:.3px;}
+  .noc-ev{font-size:13px;line-height:1.5;padding:7px 0;border-bottom:1px solid #35444b;color:#e8eef2;}
+  .noc-ev .tm{font-variant-numeric:tabular-nums;color:#aab7bf;margin-inline-end:6px;}
+  .noc-ev.new{color:#8fd0ff;}
+  .noc-ev.late{color:#ffb56b;}
+  .noc-ev.crit{color:#ff8a7e;font-weight:800;}
+  .noc-ev.gone{color:#aab7bf;}
+  #liveView.noc .live-card{background:#2f3f46;border:1px solid #46565e;border-inline-start:8px solid #1553A4;box-shadow:none;color:#e8eef2;}
+  #liveView.noc .live-card.sev1{background:#38402d;border-inline-start-color:#f7d046;}
+  #liveView.noc .live-card.sev2{background:#43362a;border-inline-start-color:#ff9a3c;}
+  #liveView.noc .live-card.sev3{background:#472e2b;border-inline-start-color:#ff6b5e;}
+  #liveView.noc .live-stage,#liveView.noc .live-line b{color:#fff;}
+  #liveView.noc .live-card .numero{color:#F7B500 !important;font-size:16px !important;letter-spacing:.4px;}
+  #liveView.noc .live-line,#liveView.noc .live-timer{color:#e8eef2;}
+  #liveView.noc .live-hint,#liveView.noc .live-line.muted,#liveView.noc .live-journal{color:#c3ced4;}
+  #liveView.noc .live-timer{font-size:32px;}
+  #liveView.noc .live-card.sev1 .live-timer{color:#f7d046;}
+  #liveView.noc .live-card.sev2 .live-timer,#liveView.noc .live-card.sev2 .live-hint{color:#ffb56b;}
+  #liveView.noc .live-card.sev3 .live-timer,#liveView.noc .live-card.sev3 .live-hint{color:#ff9a90;}
+  #liveView.noc .live-card.sev1 .live-hint{color:#f7d046;}
+  @media (max-width:1100px){
+    #liveView.noc{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "bar" "warn" "banner" "kpi" "pend" "board" "feed";}
+    #liveView.noc #listLive{grid-template-columns:minmax(0,1fr);}
+    #liveView.noc #nocFeedWrap{max-height:none;}
+  }
   .btn-action.btn-call{background:#eaf7ee;border:1px solid #bfe6c9;color:var(--green);text-decoration:none;text-align:center;}
   .order-card{background:var(--card);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);
     border:1px solid var(--border);padding:16px;margin-bottom:12px;}
@@ -528,16 +591,26 @@ if ("serviceWorker" in navigator) {
     </div>
 
     <div id="liveView" class="hidden">
+      <div id="nocHead">
+        <span class="noc-title" id="nocTitle"></span>
+        <span class="noc-status" id="nocStatus"><span class="noc-dot"></span><span id="nocStatusText"></span></span>
+        <span class="noc-clock" id="nocClock"></span>
+      </div>
       <div class="live-bar">
         <button class="live-chip active" id="liveFilterAll" type="button"></button>
         <button class="live-chip" id="liveFilterLate" type="button"></button>
         <button class="live-chip" id="liveSoundBtn" type="button"></button>
         <button class="live-chip" id="liveRefreshBtn" type="button"></button>
+        <button class="live-chip" id="liveNocBtn" type="button"></button>
         <span class="live-updated" id="liveUpdated"></span>
       </div>
+      <div class="live-audio-warn hidden" id="liveAudioWarn" role="alert"></div>
+      <div class="live-banner hidden" id="liveBanner" role="status" aria-live="polite"></div>
+      <div id="nocKpis"></div>
       <div class="live-note" id="liveNote"></div>
       <div id="pendingAccounts"></div>
       <div id="listLive"></div>
+      <div id="nocFeedWrap"><h3 id="nocFeedTitle"></h3><div id="nocFeed"></div></div>
     </div>
 
     <div id="moderationView" class="hidden">
@@ -1110,6 +1183,25 @@ const I18N = {
     liveLate: "En retard",
     liveSoundOn: "🔔 Son activé",
     liveSoundOff: "🔕 Son coupé",
+    liveNoc: "🖥️ Mode supervision",
+    liveNocExit: "✕ Quitter la supervision",
+    nocTitle: "CENTRE DE SUPERVISION · MT FOOD",
+    nocLive: "EN DIRECT",
+    nocLost: "CONNEXION PERDUE",
+    nocKpiActive: "Commandes actives",
+    nocKpiRestaurant: "Attente restaurant",
+    nocKpiDriver: "Attente livreur",
+    nocKpiDelivery: "En livraison",
+    nocKpiLate: "À traiter (orange / rouge)",
+    nocKpiMax: "Plus longue attente",
+    nocFeedTitle: "JOURNAL DES ÉVÉNEMENTS",
+    nocFeedEmpty: "Aucun événement pour l'instant.",
+    nocEmptyCol: "Aucune commande",
+    nocNew: "Nouvelle commande",
+    nocToOrange: "passe à l'orange",
+    nocToRed: "passe au rouge",
+    nocGone: "n'est plus en suivi",
+    nocAudioWarn: "🔇 Le navigateur bloque le son. Cliquez n'importe où sur la page pour activer les alertes sonores.",
     liveRefresh: "↻ Actualiser",
     liveUpdated: "Mis à jour à",
     liveNote: "Les retards sont comptés depuis la dernière étape connue (commande, acceptation, prise en charge). Jaune : à surveiller. Orange : à traiter. Rouge : urgent.",
@@ -1428,6 +1520,25 @@ const I18N = {
     liveLate: "متأخرة",
     liveSoundOn: "🔔 الصوت مفعّل",
     liveSoundOff: "🔕 الصوت متوقف",
+    liveNoc: "🖥️ وضع المراقبة",
+    liveNocExit: "✕ إنهاء المراقبة",
+    nocTitle: "مركز المراقبة · MT FOOD",
+    nocLive: "مباشر",
+    nocLost: "انقطع الاتصال",
+    nocKpiActive: "الطلبات النشطة",
+    nocKpiRestaurant: "في انتظار المطعم",
+    nocKpiDriver: "في انتظار موصّل",
+    nocKpiDelivery: "قيد التوصيل",
+    nocKpiLate: "للمعالجة (برتقالي / أحمر)",
+    nocKpiMax: "أطول انتظار",
+    nocFeedTitle: "سجل الأحداث",
+    nocFeedEmpty: "لا توجد أحداث حتى الآن.",
+    nocEmptyCol: "لا توجد طلبات",
+    nocNew: "طلب جديد",
+    nocToOrange: "أصبح برتقاليًا",
+    nocToRed: "أصبح أحمر",
+    nocGone: "لم يعد قيد المتابعة",
+    nocAudioWarn: "🔇 المتصفح يمنع الصوت. انقر في أي مكان على الصفحة لتفعيل التنبيهات الصوتية.",
     liveRefresh: "↻ تحديث",
     liveUpdated: "آخر تحديث",
     liveNote: "يُحتسب التأخير منذ آخر مرحلة معروفة (الطلب، القبول، الاستلام). الأصفر: للمراقبة. البرتقالي: يجب المعالجة. الأحمر: عاجل.",
@@ -2772,7 +2883,11 @@ let LIVE_V2 = null;            // null = pas encore testé, true = le serveur fo
 let LIVE_V2_CHECKED = 0;
 let LIVE_ORDERS = [];
 let LIVE_FILTER = "all";
-let LIVE_SOUND = false;
+let LIVE_SOUND = true;         // son activé par défaut (le navigateur peut le bloquer jusqu'au premier clic : voir liveAudioWarn)
+let LIVE_NOC = false;          // mode supervision (écran plein, style NOC)
+let LIVE_SEEN = null;          // numéros déjà vus (null = premier chargement : pas de sonnerie)
+let LIVE_FEED = [];            // journal des événements du mode supervision (30 derniers)
+let LIVE_BANNER_TO = null;
 let LIVE_MENU_MAP = null;      // nom du plat (minuscules) -> restaurant
 let LIVE_YESTERDAY = { at: 0, orders: [] };
 let LIVE_POLL_ID = null;
@@ -3050,9 +3165,11 @@ async function loadPendingAccounts() {
 function renderLive() {
   const rows = liveSorted();
   const shown = LIVE_FILTER === "late" ? rows.filter(r => r.sev >= 1) : rows;
-  $("listLive").innerHTML = shown.length
-    ? shown.map(liveCardHtml).join("")
-    : emptyStateHtml(t(LIVE_FILTER === "late" ? "liveEmptyLate" : "liveEmpty"), "✅");
+  $("listLive").innerHTML = LIVE_NOC
+    ? liveBoardHtml(shown)
+    : (shown.length
+      ? shown.map(liveCardHtml).join("")
+      : emptyStateHtml(t(LIVE_FILTER === "late" ? "liveEmptyLate" : "liveEmpty"), "✅"));
   document.querySelectorAll("#listLive [data-live-action]").forEach(btn => {
     btn.addEventListener("click", () => liveChangeStatus(btn.dataset.liveAction, btn.dataset.newStatus, btn));
   });
@@ -3069,7 +3186,9 @@ function renderLive() {
     });
   });
   liveUpdateCounters(rows);
+  liveDetectNew(rows);
   liveAlertNewLate(rows);
+  liveRenderNoc(rows);
 }
 
 function liveUpdateCounters(rows) {
@@ -3112,6 +3231,8 @@ function liveTick() {
   });
   if (needResort && CURRENT_TAB === "live") renderLive();
   else if (LIVE_ORDERS.length) liveUpdateCounters();
+  if (LIVE_NOC) liveNocClock();
+  liveAudioCheck();
 }
 
 /* Sonnerie quand une commande atteint l'orange, puis de nouveau quand elle atteint le rouge */
@@ -3121,11 +3242,125 @@ function liveAlertNewLate(rows) {
   rows.forEach(r => {
     if (r.sev >= 2) {
       current[r.o.numero] = true;
-      if ((LIVE_ALERTED[r.o.numero] || 0) < r.sev) { LIVE_ALERTED[r.o.numero] = r.sev; fresh = true; }
+      if ((LIVE_ALERTED[r.o.numero] || 0) < r.sev) {
+        LIVE_ALERTED[r.o.numero] = r.sev; fresh = true;
+        liveFeedAdd(r.sev >= 3 ? "crit" : "late", r.o.numero + " " + t(r.sev >= 3 ? "nocToRed" : "nocToOrange") + " · " + t("liveStage" + r.o._stage.charAt(0).toUpperCase() + r.o._stage.slice(1)) + " " + liveFmtElapsed(r.el));
+      }
     }
   });
   Object.keys(LIVE_ALERTED).forEach(k => { if (!current[k]) delete LIVE_ALERTED[k]; });
   if (fresh && LIVE_SOUND) liveBeep();
+}
+
+
+/* ---------- Nouvelle commande reçue + centre de supervision ---------- */
+function liveFeedAdd(kind, text) {
+  LIVE_FEED.unshift({ at: Date.now(), kind: kind, text: String(text) });
+  if (LIVE_FEED.length > 30) LIVE_FEED.length = 30;
+}
+
+/* Une commande qui apparaît à l'étape « restaurant » : son, bandeau, journal. Le premier chargement ne sonne pas. */
+function liveDetectNew(rows) {
+  if (LIVE_SEEN === null) {
+    LIVE_SEEN = {};
+    rows.forEach(r => { LIVE_SEEN[r.o.numero] = true; });
+    return;
+  }
+  const fresh = [];
+  const present = {};
+  rows.forEach(r => {
+    present[r.o.numero] = true;
+    if (!LIVE_SEEN[r.o.numero]) { LIVE_SEEN[r.o.numero] = true; if (r.o._stage === "restaurant") fresh.push(r); }
+  });
+  Object.keys(LIVE_SEEN).forEach(k => {
+    if (!present[k]) { delete LIVE_SEEN[k]; liveFeedAdd("gone", k + " " + t("nocGone")); }
+  });
+  if (!fresh.length) return;
+  fresh.forEach(r => {
+    const resto = r.o._restaurant ? " · " + r.o._restaurant : "";
+    const total = r.o.total ? " · " + r.o.total + " DA" : "";
+    liveFeedAdd("new", t("nocNew") + " " + r.o.numero + resto + total);
+  });
+  const last = fresh[0].o;
+  const banner = $("liveBanner");
+  banner.textContent = "🆕 " + t("nocNew") + " " + last.numero + (last._restaurant ? " · " + last._restaurant : "") + (fresh.length > 1 ? " (+" + (fresh.length - 1) + ")" : "");
+  banner.classList.remove("hidden");
+  clearTimeout(LIVE_BANNER_TO);
+  LIVE_BANNER_TO = setTimeout(() => banner.classList.add("hidden"), 10000);
+  if (LIVE_SOUND) liveBeepNew();
+}
+
+function liveBoardHtml(rows) {
+  return ["restaurant", "driver", "delivery"].map(st => {
+    const list = rows.filter(r => r.o._stage === st);
+    const label = t("liveStage" + st.charAt(0).toUpperCase() + st.slice(1));
+    return `<div class="noc-col"><div class="noc-col-h"><span>${escapeHtml(label)}</span><span class="n">${list.length}</span></div>`
+      + (list.length ? list.map(liveCardHtml).join("") : `<div class="noc-empty">${escapeHtml(t("nocEmptyCol"))}</div>`)
+      + `</div>`;
+  }).join("");
+}
+
+function liveRenderNoc(rows) {
+  if (!LIVE_NOC) return;
+  rows = rows || liveSorted();
+  const c = { restaurant: 0, driver: 0, delivery: 0 };
+  let late = 0, crit = 0, maxEl = 0;
+  rows.forEach(r => {
+    c[r.o._stage]++;
+    if (r.sev >= 2) late++;
+    if (r.sev >= 3) crit++;
+    if (r.el > maxEl) maxEl = r.el;
+  });
+  const maxSev = rows.reduce((m, r) => Math.max(m, r.sev), 0);
+  const tile = (cls, v, key) => `<div class="noc-kpi ${cls}"><div class="v">${v}</div><div class="l">${escapeHtml(t(key))}</div></div>`;
+  $("nocKpis").innerHTML =
+    tile("", rows.length, "nocKpiActive") +
+    tile(c.restaurant ? "warn" : "", c.restaurant, "nocKpiRestaurant") +
+    tile(c.driver ? "warn" : "", c.driver, "nocKpiDriver") +
+    tile("", c.delivery, "nocKpiDelivery") +
+    tile(crit ? "crit" : (late ? "late" : ""), late, "nocKpiLate") +
+    tile(maxSev >= 3 ? "crit" : (maxSev === 2 ? "late" : (maxSev === 1 ? "warn" : "")), rows.length ? liveFmtElapsed(maxEl) : "—", "nocKpiMax");
+  const pad = (n) => String(n).padStart(2, "0");
+  $("nocFeed").innerHTML = LIVE_FEED.length
+    ? LIVE_FEED.map(e => { const d = new Date(e.at); return `<div class="noc-ev ${e.kind}"><span class="tm">${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</span>${escapeHtml(e.text)}</div>`; }).join("")
+    : `<div class="noc-ev gone">${escapeHtml(t("nocFeedEmpty"))}</div>`;
+  liveNocClock();
+}
+
+function liveNocClock() {
+  const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+  $("nocClock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  const lost = !LIVE_LAST_OK || Date.now() - LIVE_LAST_OK > 70000;
+  $("nocStatus").classList.toggle("lost", lost);
+  $("nocStatusText").textContent = t(lost ? "nocLost" : "nocLive");
+}
+
+/* Bandeau « son bloqué » : le navigateur ne laisse jouer un son qu'après un premier clic sur la page */
+function liveAudioCheck() {
+  const blocked = LIVE_SOUND && (!LIVE_AUDIO || LIVE_AUDIO.state !== "running");
+  const w = $("liveAudioWarn");
+  if (blocked) w.textContent = t("nocAudioWarn");
+  w.classList.toggle("hidden", !blocked);
+}
+function liveUnlockAudio() {
+  try {
+    if (!LIVE_AUDIO) LIVE_AUDIO = new (window.AudioContext || window.webkitAudioContext)();
+    if (LIVE_AUDIO.state === "suspended") LIVE_AUDIO.resume();
+  } catch (e) { /* son indisponible */ }
+  liveAudioCheck();
+}
+
+function liveSetNoc(on) {
+  LIVE_NOC = !!on;
+  $("liveView").classList.toggle("noc", LIVE_NOC);
+  $("liveNocBtn").classList.toggle("active", LIVE_NOC);
+  $("liveNocBtn").textContent = t(LIVE_NOC ? "liveNocExit" : "liveNoc");
+  if (LIVE_NOC) {
+    try { const p = $("liveView").requestFullscreen && $("liveView").requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* plein écran refusé : on reste en mode supervision dans la page */ }
+  } else if (document.fullscreenElement) {
+    try { document.exitFullscreen(); } catch (e) { /* ignore */ }
+  }
+  renderLive();
 }
 
 function liveBeep() {
@@ -3143,6 +3378,26 @@ function liveBeep() {
       osc.connect(gain); gain.connect(LIVE_AUDIO.destination);
       osc.start(LIVE_AUDIO.currentTime + delay);
       osc.stop(LIVE_AUDIO.currentTime + delay + 0.26);
+    });
+  } catch (e) { /* son indisponible */ }
+}
+
+/* Carillon « ding-dong » : nouvelle commande reçue (différent de la sonnerie de retard) */
+function liveBeepNew() {
+  try {
+    if (!LIVE_AUDIO) LIVE_AUDIO = new (window.AudioContext || window.webkitAudioContext)();
+    if (LIVE_AUDIO.state === "suspended") LIVE_AUDIO.resume();
+    [[0, 1047], [0.32, 784]].forEach(([delay, freq]) => {
+      const osc = LIVE_AUDIO.createOscillator();
+      const gain = LIVE_AUDIO.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, LIVE_AUDIO.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.4, LIVE_AUDIO.currentTime + delay + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, LIVE_AUDIO.currentTime + delay + 0.6);
+      osc.connect(gain); gain.connect(LIVE_AUDIO.destination);
+      osc.start(LIVE_AUDIO.currentTime + delay);
+      osc.stop(LIVE_AUDIO.currentTime + delay + 0.62);
     });
   } catch (e) { /* son indisponible */ }
 }
@@ -3232,6 +3487,11 @@ function liveApplyLang() {
   $("liveSoundBtn").textContent = t(LIVE_SOUND ? "liveSoundOn" : "liveSoundOff");
   $("liveRefreshBtn").textContent = t("liveRefresh");
   $("liveNote").textContent = t("liveNote");
+  $("liveSoundBtn").classList.toggle("active", LIVE_SOUND);
+  $("liveNocBtn").textContent = t(LIVE_NOC ? "liveNocExit" : "liveNoc");
+  $("nocTitle").textContent = t("nocTitle");
+  $("nocFeedTitle").textContent = t("nocFeedTitle");
+  liveAudioCheck();
   if (LIVE_ORDERS.length || LIVE_LAST_OK) renderLive();
 }
 
@@ -3265,12 +3525,20 @@ function liveStop() {
   if (LIVE_TICK_ID) { clearInterval(LIVE_TICK_ID); LIVE_TICK_ID = null; }
   LIVE_ORDERS = [];
   LIVE_ALERTED = {};
+  LIVE_SEEN = null;
+  LIVE_FEED = [];
+  if (LIVE_NOC) liveSetNoc(false);
   document.title = LIVE_BASE_TITLE;
 }
 
 $("liveFilterAll").addEventListener("click", () => liveSetFilter("all"));
 $("liveFilterLate").addEventListener("click", () => liveSetFilter("late"));
 $("liveRefreshBtn").addEventListener("click", loadLive);
+$("liveNocBtn").addEventListener("click", () => liveSetNoc(!LIVE_NOC));
+$("liveAudioWarn").addEventListener("click", liveUnlockAudio);
+document.addEventListener("click", () => { if (LIVE_SOUND && (!LIVE_AUDIO || LIVE_AUDIO.state !== "running")) liveUnlockAudio(); }, true);
+document.addEventListener("keydown", () => { if (LIVE_SOUND && (!LIVE_AUDIO || LIVE_AUDIO.state !== "running")) liveUnlockAudio(); }, true);
+document.addEventListener("fullscreenchange", () => { if (LIVE_NOC && !document.fullscreenElement) liveSetNoc(false); });
 $("liveSoundBtn").addEventListener("click", () => {
   LIVE_SOUND = !LIVE_SOUND;
   $("liveSoundBtn").classList.toggle("active", LIVE_SOUND);
