@@ -178,6 +178,7 @@
   <p class="footer-note" id="legalNote"></p>
 </main>
 
+<script src="/client-session.js?v=1"></script>
 <script src="/form-validate.js" defer></script>
 <script src="/google-signin.js?v=4"></script>
 <script>
@@ -305,7 +306,7 @@ async function doSignup(){
     $("formCard").classList.add("hidden");
     $("successCard").classList.add("show");
     localStorage.setItem(SESSION_KEY, JSON.stringify({
-      clientId: data.clientId, prenom: data.prenom || prenom, nom: data.nom || nom,
+      token: data.token || "", clientId: data.clientId, prenom: data.prenom || prenom, nom: data.nom || nom,
       email: data.email || "", telephone: data.telephone || "", verifie: data.verifie !== false
     }));
     if (data.verifie === false) {
@@ -355,7 +356,7 @@ if (CONFIG.GOOGLE_CLIENT_ID && window.MTGoogle) {
           let tel = data.telephone || "";
           if (!tel) { try { tel = await MTGoogle.askPhone(data.clientId, apiGet); } catch (e) { tel = ""; } }
           localStorage.setItem(SESSION_KEY, JSON.stringify({
-            clientId: data.clientId, prenom: data.prenom, nom: data.nom,
+            token: data.token || "", clientId: data.clientId, prenom: data.prenom, nom: data.nom,
             email: data.email || "", telephone: tel, verifie: data.verifie !== false
           }));
           window.location.href = INSCRIPTION_NEXT;

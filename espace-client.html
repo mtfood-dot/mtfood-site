@@ -111,6 +111,7 @@
 
 <p class="footer-note" id="legalNote"></p>
 
+<script src="/client-session.js?v=1"></script>
 <script>
 const CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbwgXOyXERonv0Yk7X-uhoHuE1Fj26RiYHPR4Tnr7Z_1Ly8wWjsvlE5sp3JJRukRR4ZF/exec"
@@ -184,7 +185,7 @@ const ACTIVE_STATUSES = ["Précommande", "À confirmer", "En attente", "En livra
 let ORDERS = { current: [], history: [] };
 let ACTIVE_TAB = "current";
 
-async function apiGet(p){ const qs = new URLSearchParams(p).toString(); const res = await fetch(CONFIG.API_URL + "?" + qs); return res.json(); }
+async function apiGet(p){ const qs = new URLSearchParams(window.MTSession ? window.MTSession.withToken(p) : p).toString(); const res = await fetch(CONFIG.API_URL + "?" + qs); const data = await res.json(); return window.MTSession ? window.MTSession.handle(data) : data; }
 
 async function loadOrders(){
   $("listCurrent").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
