@@ -423,6 +423,48 @@ for (const f of pages) {
     await p.close();
   }
 
+  /* 3k-bis. Le jeton ne passe JAMAIS dans l'adresse : appels avec jeton en POST (le serveur refuse un jeton en GET) */
+  {
+    const cs = fs.readFileSync(path.join(ROOT, "client-session.js"), "utf8");
+    /method: "POST"/.test(cs) && /post: post/.test(cs) ? ok("client-session : appels avec jeton en POST") : ko("client-session : pas de POST pour le jeton");
+    const mh = fs.readFileSync(path.join(ROOT, "menu.html"), "utf8");
+    /MTSession\.post\(CONFIG\.API_URL, withTok/.test(mh) ? ok("menu : commande et appels avec jeton en POST") : ko("menu : jeton encore envoyé en GET");
+    const ec = fs.readFileSync(path.join(ROOT, "espace-client.html"), "utf8");
+    /MTSession\.post\(CONFIG\.API_URL, wt/.test(ec) ? ok("espace-client : appels avec jeton en POST") : ko("espace-client : jeton encore envoyé en GET");
+  }
+  /* 3k. Sessions clients (L-10) : jeton joint aux appels, renouvelé, session refusée => reconnexion */
+  console.log("3k. Sessions clients (jeton)");
+  {
+    const vm = require("vm");
+    const mk = (init) => {
+      const store = { mtd_client_session: init ? JSON.stringify(init) : null };
+      const loc = { pathname: "/menu.html", search: "", href: "" };
+      const win = {}; const ctx = { window: win, localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } }, location: loc, encodeURIComponent, JSON };
+      win.location = loc; vm.createContext(ctx);
+      vm.runInContext(fs.readFileSync(path.join(ROOT, "client-session.js"), "utf8"), ctx);
+      return { S: win.MTSession, store, loc };
+    };
+    let t = mk({ clientId: "C0123456789AB", token: "tok1" });
+    t.S.withToken({ action: "getClientOrders", clientId: "C0123456789AB" }).token === "tok1" ? ok("jeton joint aux appels") : ko("jeton non joint aux appels");
+    const given = t.S.withToken({ action: "x", token: "autre" }); given.token === "autre" ? ok("jeton déjà fourni conservé") : ko("jeton fourni écrasé");
+    t = mk({ clientId: "C0123456789AB", token: "tok1" });
+    t.S.handle({ success: true, token: "tok2" });
+    JSON.parse(t.store.mtd_client_session).token === "tok2" ? ok("jeton renouvelé remplacé") : ko("jeton renouvelé non enregistré");
+    t = mk({ clientId: "C0123456789AB", token: "tok1" });
+    t.S.handle({ success: false, code: "auth_required", error: "x" });
+    (!t.store.mtd_client_session && /connexion\.html\?next=/.test(t.loc.href)) ? ok("session refusée : déconnexion + retour à la connexion") : ko("session refusée mal gérée");
+    t = mk({ clientId: "C0123456789AB", token: "tok1" });
+    t.S.handle({ success: false, error: "Adresse hors zone" });
+    t.store.mtd_client_session ? ok("erreur métier : session conservée") : ko("erreur métier a déconnecté le client");
+    t = mk(null);
+    JSON.stringify(t.S.withToken({ action: "getMenu" })) === JSON.stringify({ action: "getMenu" }) ? ok("invité : aucun jeton ajouté") : ko("invité : jeton ajouté à tort");
+    const rd = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+    (rd("connexion.html").split('token: data.token || ""').length === 3 && rd("inscription.html").split('token: data.token || ""').length === 3) ? ok("connexion, Google et inscription enregistrent le jeton") : ko("jeton non enregistré à la connexion ou à l'inscription");
+    (/MTSession\.withToken\(params\)/.test(rd("menu.html")) && /MTSession\.handle\(data\)/.test(rd("menu.html"))) ? ok("menu : jeton joint et réponse traitée") : ko("menu : jeton non branché");
+    (/MTSession\.withToken\(p\)/.test(rd("espace-client.html")) && /client-session\.js/.test(rd("espace-client.html"))) ? ok("espace client : jeton branché") : ko("espace client : jeton non branché");
+    ["menu.html", "connexion.html", "inscription.html", "espace-client.html"].every((f) => /client-session\.js/.test(rd(f))) ? ok("helper chargé sur les 4 pages") : ko("helper absent d'une page");
+  }
+
   /* 4. Cache hors-ligne : sw.js doit changer à chaque modification des pages */
   console.log("4. Service worker (version du cache)");
   try {

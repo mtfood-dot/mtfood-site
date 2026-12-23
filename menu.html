@@ -697,6 +697,7 @@
   .install-bar .no{background:transparent;color:#fff;opacity:.7;padding:9px 6px;}
   .promo-section,.join-section{max-width:960px;margin-left:auto;margin-right:auto;padding:0 16px;}
 </style>
+<script src="/client-session.js?v=1"></script>
 <script src="/form-validate.js" defer></script>
 <script src="/toast.js" defer></script>
 <script src="/google-signin.js?v=4" defer></script>
@@ -1843,6 +1844,8 @@ function fastRequest(params, timeoutMs) {
 
 let _jsonpCounter = 0;
 function jsonpRequest(params, timeoutMs = 15000) {
+  const withTok = window.MTSession ? window.MTSession.withToken(params) : params;
+  if (withTok && withTok.token && window.MTSession) return window.MTSession.post(CONFIG.API_URL, withTok, timeoutMs);   // jeton : POST uniquement (jamais dans l'adresse)
   return new Promise((resolve, reject) => {
     const callbackName = "_mtdCallback_" + (_jsonpCounter++) + "_" + Date.now();
     const script = document.createElement("script");
@@ -1855,7 +1858,7 @@ function jsonpRequest(params, timeoutMs = 15000) {
     }
 
     window[callbackName] = (data) => {
-      resolve(data);
+      resolve(window.MTSession ? window.MTSession.handle(data) : data);
       cleanup();
     };
 
@@ -1869,7 +1872,7 @@ function jsonpRequest(params, timeoutMs = 15000) {
       cleanup();
     }, timeoutMs);
 
-    const qs = new URLSearchParams({ ...params, callback: callbackName }).toString();
+    const qs = new URLSearchParams({ ...(window.MTSession ? window.MTSession.withToken(params) : params), callback: callbackName }).toString();
     script.src = CONFIG.API_URL + "?" + qs;
     document.body.appendChild(script);
   });

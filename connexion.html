@@ -151,6 +151,7 @@
   </p>
 </main>
 
+<script src="/client-session.js?v=1"></script>
 <script src="/form-validate.js" defer></script>
 <script src="/google-signin.js?v=4"></script>
 <script>
@@ -284,7 +285,7 @@ async function doLogin() {
     const data = await apiGet({ action: "clientLogin", identifiant: identifier, motDePasse: password });
     if (data && data.success) {
       localStorage.setItem(SESSION_KEY, JSON.stringify({
-        clientId: data.clientId, prenom: data.prenom, nom: data.nom,
+        token: data.token || "", clientId: data.clientId, prenom: data.prenom, nom: data.nom,
         email: data.email || "", telephone: data.telephone || "", verifie: data.verifie !== false
       }));
       window.location.href = redirectTo;
@@ -315,7 +316,7 @@ if (CONFIG.GOOGLE_CLIENT_ID && window.MTGoogle) {
           let tel = data.telephone || "";
           if (!tel) { try { tel = await MTGoogle.askPhone(data.clientId, apiGet); } catch (e) { tel = ""; } }
           localStorage.setItem(SESSION_KEY, JSON.stringify({
-            clientId: data.clientId, prenom: data.prenom, nom: data.nom,
+            token: data.token || "", clientId: data.clientId, prenom: data.prenom, nom: data.nom,
             email: data.email || "", telephone: tel, verifie: data.verifie !== false
           }));
           window.location.href = redirectTo;
