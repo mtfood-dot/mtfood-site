@@ -465,6 +465,20 @@ for (const f of pages) {
     ["menu.html", "connexion.html", "inscription.html", "espace-client.html"].every((f) => /client-session\.js/.test(rd(f))) ? ok("helper chargé sur les 4 pages") : ko("helper absent d'une page");
   }
 
+  console.log("3l. Sans commission (argent : livreur paie le restaurant)");
+  {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, "espace-partenaire.html")); await p.waitForTimeout(400);
+    const partner = await p.evaluate(() => { SALES_DATA = { livrees: 2, annulees: 0, plats: 1000, commission: 0, net: 1000, tauxCommission: 0, soldeTotal: 0, dejaPaye: 0 }; renderSales(); return document.getElementById("salesBody").textContent; });
+    /1\D?000 DA/.test(partner) && !/Commission|MT te doit|Net pour toi/.test(partner) ? ok("partenaire : ventes sans commission") : ko("partenaire : commission ou solde encore affiché");
+    const q = await newPage(); await q.goto("file://" + path.join(ROOT, "espace-livreur.html")); await q.waitForTimeout(400);
+    const earn = async (solde) => q.evaluate((s) => { EARN = { jour: { livrees: 1, gains: 150 }, semaine: { livrees: 1, gains: 150 }, mois: { livrees: 1, gains: 150 }, caisse: { aReverser: s, verse: 0, solde: s, plafond: 15000 } }; HIST = []; let b = document.getElementById("listEarn"); renderEarn(); return b.textContent; }, solde);
+    !/MT te doit|reverser/.test(await earn(0)) ? ok("livreur : rien à reverser à MT") : ko("livreur : bloc espèces encore affiché");
+    /MT te doit/.test(await earn(-200)) && /200 DA/.test(await earn(-200)) ? ok("livreur : remise à rembourser affichée") : ko("livreur : remboursement non affiché");
+    const a = await newPage(); await a.goto("file://" + path.join(ROOT, "espace-admin.html")); await a.waitForTimeout(400);
+    const adm = await a.evaluate(() => { CAISSE_DATA = { params: {}, totaux: {}, livreurs: [{ nom: "Test", livrees: 1, solde: -200 }, { nom: "Autre", livrees: 1, solde: 0 }], restos: [{ nom: "Resto", solde: 0 }] }; renderCaisse(); return document.getElementById("caisseBody").textContent; });
+    /Test/.test(adm) && /200 DA/.test(adm) && !/Autre|Resto|Commission/.test(adm) ? ok("admin : seuls les remboursements aux livreurs") : ko("admin : écran remboursements incorrect");
+  }
+
   /* 4. Cache hors-ligne : sw.js doit changer à chaque modification des pages */
   console.log("4. Service worker (version du cache)");
   try {

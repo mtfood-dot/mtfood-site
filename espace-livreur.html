@@ -468,8 +468,8 @@ const I18N = {
     routeResto: "🧭 Itinéraire restaurant", routeClient: "🧭 Itinéraire client",
     earnToday: "Aujourd'hui", earnWeek: "7 jours", earnMonth: "30 jours",
     earnDeliveries: "{n} livraison(s)", earnGain: "Gains (frais de livraison)",
-    cashTitle: "Espèces à reverser à MT", cashCollected: "Encaissé sur tes livraisons", cashPaid: "Déjà versé", cashDue: "Reste à verser",
-    cashLimit: "⚠️ Tu dépasses le plafond de {n} DA : passe verser tes espèces.", earnNote: "Les gains = les frais de livraison que tu gardes. Les plats encaissés reviennent à MT.", earnLoadFail: "Impossible de charger tes gains.",
+    cashTitle: "MT te doit", cashDue: "Montant à te rembourser",
+    earnNote: "Tu paies le plat au restaurant, puis le client te paie le plat et la livraison. Tes gains = les frais de livraison.", earnLoadFail: "Impossible de charger tes gains.",
     stAccepted: "Acceptée", stResto: "Au restaurant", stPicked: "Récupérée", stDelivered: "Livrée",
     stepArrived: "📍 Je suis arrivé au restaurant", stepWaitReady: "⏳ Attends que le restaurant termine la commande", stepPicked: "🛍️ Commande récupérée", stepFail: "Impossible d'enregistrer l'étape. Réessaie.",
     toCollect: "💵 À encaisser", collectSub: "Plats {p} DA + livraison {f} DA", clientNote: "📝 Note du client :",
@@ -546,8 +546,8 @@ const I18N = {
     routeResto: "🧭 الطريق إلى المطعم", routeClient: "🧭 الطريق إلى الزبون",
     earnToday: "اليوم", earnWeek: "7 أيام", earnMonth: "30 يومًا",
     earnDeliveries: "{n} توصيلة", earnGain: "الأرباح (رسوم التوصيل)",
-    cashTitle: "المبلغ المستحق لـ MT", cashCollected: "المحصَّل من توصيلاتك", cashPaid: "تم دفعه", cashDue: "المتبقي للدفع",
-    cashLimit: "⚠️ تجاوزت السقف {n} دج: مرّ لتسليم المبلغ.", earnNote: "الأرباح = رسوم التوصيل التي تحتفظ بها. ثمن الأطباق يعود إلى MT.", earnLoadFail: "تعذر تحميل أرباحك.",
+    cashTitle: "المبلغ الذي تدين به MT لك", cashDue: "المبلغ الذي سيُعوَّض لك",
+    earnNote: "تدفع ثمن الطبق للمطعم، ثم يدفع لك الزبون ثمن الطبق والتوصيل. أرباحك = رسوم التوصيل.", earnLoadFail: "تعذر تحميل أرباحك.",
     stAccepted: "مقبول", stResto: "في المطعم", stPicked: "تم الاستلام", stDelivered: "تم التسليم",
     stepArrived: "📍 وصلت إلى المطعم", stepWaitReady: "⏳ انتظر حتى ينهي المطعم تحضير الطلب", stepPicked: "🛍️ تم استلام الطلب", stepFail: "تعذر حفظ المرحلة. أعد المحاولة.",
     toCollect: "💵 المبلغ المطلوب تحصيله", collectSub: "الأطباق {p} دج + التوصيل {f} دج", clientNote: "📝 ملاحظة الزبون:",
@@ -899,13 +899,10 @@ function renderEarn() {
       <div class="earn-big">${per.gains} DA</div>
       <div class="earn-sub">${escapeHtml(t("earnDeliveries").replace("{n}", per.livrees))}</div>
     </div>
-    <div class="earn-card earn-cash">
+    ${Number(c.solde) < 0 ? `<div class="earn-card earn-cash">
       <div style="font-weight:900;margin-bottom:4px">💵 ${escapeHtml(t("cashTitle"))}</div>
-      <div>${escapeHtml(t("cashCollected"))} : <b>${c.aReverser || 0} DA</b></div>
-      <div>${escapeHtml(t("cashPaid"))} : <b>${c.verse || 0} DA</b></div>
-      <div>${escapeHtml(t("cashDue"))} : <b>${c.solde || 0} DA</b></div>
-      ${c.plafond && c.solde > c.plafond ? `<div class="warn">${escapeHtml(t("cashLimit").replace("{n}", c.plafond))}</div>` : ""}
-    </div>
+      <div>${escapeHtml(t("cashDue"))} : <b>${-c.solde} DA</b></div>
+    </div>` : ""}
     <div class="earn-sub" style="text-align:center;margin-bottom:14px">${escapeHtml(t("earnNote"))}</div>
     <div style="font-weight:900;margin:6px 2px 8px">📅 ${escapeHtml(t("histTitle"))}</div>
     ${HIST.length ? HIST.map(histDayHtml_).join("") : `<div class="earn-sub" style="text-align:center">${escapeHtml(t("histNone"))}</div>`}`;

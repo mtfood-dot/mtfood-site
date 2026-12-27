@@ -614,8 +614,8 @@ const I18N = {
     setPrepTitle: "⏱️ Temps de préparation", setPrepHint: "Affiché aux clients avant la commande (en minutes, entre 5 et 180).", savePrep: "Enregistrer", prepSaved: "Temps de préparation enregistré.",
     setPhoneTitle: "📞 Téléphone de connexion", setPhoneHint: "Ce numéro sert à te connecter. Après le changement, tu devras te reconnecter avec le nouveau numéro (même code PIN).", lblCurPhone: "Numéro actuel", lblNewPhone: "Nouveau numéro", lblPinConfirm: "Ton code PIN (pour confirmer)", savePhone: "Changer mon numéro", phoneChanged: "Numéro modifié. Reconnecte-toi avec le nouveau numéro.", settingsFail: "Impossible d'enregistrer. Réessaie.",
     tabSalesLabel: "Mes ventes", salesToday: "Aujourd'hui", sales7: "7 jours", sales30: "30 jours", salesAll: "Tout",
-    salesDelivered: "Commandes livrées", salesCancelled: "Annulées", salesDishes: "Ventes (plats)", salesCommission: "Commission MT ({r} %)", salesNet: "Net pour toi",
-    salesBalance: "MT te doit actuellement", salesPaid: "Déjà payé par MT", salesNone: "Aucune vente sur cette période.",
+    salesDelivered: "Commandes livrées", salesCancelled: "Annulées", salesDishes: "Ventes (plats)",
+    salesNone: "Aucune vente sur cette période.",
     shopOpenLbl: "Ouvert aux commandes", shopClosedLbl: "Fermé : pas de nouvelles commandes", shopHoursNote: "Fermé selon tes horaires", shopBanner: "Ton restaurant est fermé : les clients ne peuvent pas commander. Remets le bouton sur Ouvert pour recevoir des commandes.", shopError: "Impossible de changer l'état, réessaie.",
     liveNone: "Aucune commande en cours. Les nouvelles commandes s'affichent ici automatiquement.",
     liveStNew: "À accepter",
@@ -750,8 +750,8 @@ const I18N = {
     setPrepTitle: "⏱️ وقت التحضير", setPrepHint: "يُعرض للزبائن قبل الطلب (بالدقائق، بين 5 و180).", savePrep: "حفظ", prepSaved: "تم حفظ وقت التحضير.",
     setPhoneTitle: "📞 هاتف الدخول", setPhoneHint: "هذا الرقم يُستعمل لتسجيل الدخول. بعد التغيير ستعيد الدخول بالرقم الجديد (نفس الرمز السري).", lblCurPhone: "الرقم الحالي", lblNewPhone: "الرقم الجديد", lblPinConfirm: "رمزك السري (للتأكيد)", savePhone: "تغيير رقمي", phoneChanged: "تم تغيير الرقم. أعد الدخول بالرقم الجديد.", settingsFail: "تعذر الحفظ. أعد المحاولة.",
     tabSalesLabel: "مبيعاتي", salesToday: "اليوم", sales7: "7 أيام", sales30: "30 يوما", salesAll: "الكل",
-    salesDelivered: "الطلبات المسلّمة", salesCancelled: "ملغاة", salesDishes: "المبيعات (الأطباق)", salesCommission: "عمولة MT ({r} %)", salesNet: "الصافي لك",
-    salesBalance: "المبلغ الذي تدين به MT لك حاليا", salesPaid: "ما دفعته MT لك", salesNone: "لا توجد مبيعات في هذه الفترة.",
+    salesDelivered: "الطلبات المسلّمة", salesCancelled: "ملغاة", salesDishes: "المبيعات (الأطباق)",
+    salesNone: "لا توجد مبيعات في هذه الفترة.",
     shopOpenLbl: "مفتوح للطلبات", shopClosedLbl: "مغلق: لا طلبات جديدة", shopHoursNote: "مغلق حسب أوقات العمل", shopBanner: "مطعمك مغلق: لا يمكن للزبائن الطلب. أعد الزر إلى «مفتوح» لتلقي الطلبات.", shopError: "تعذّر تغيير الحالة، أعد المحاولة.",
     liveNone: "لا توجد طلبات قيد التنفيذ. تظهر الطلبات الجديدة هنا تلقائيًا.",
     liveStNew: "بانتظار القبول",
@@ -1413,8 +1413,8 @@ function renderSales() {
   const card = (v, l, cls) => '<div class="sales-card ' + (cls || "") + '"><div class="v"><bdi dir="ltr">' + escapeHtml(v) + '</bdi></div><div class="l">' + escapeHtml(l) + "</div></div>";
   $("salesBody").innerHTML = '<div class="sales-grid">' +
     card(da(d.livrees), t("salesDelivered")) + card(da(d.annulees), t("salesCancelled")) +
-    card(da(d.plats) + " DA", t("salesDishes")) + card("−" + da(d.commission) + " DA", t("salesCommission").replace("{r}", Math.round(d.tauxCommission * 100))) +
-    card(da(d.net) + " DA", t("salesNet"), "wide") + card(da(d.soldeTotal) + " DA", t("salesBalance")) + card(da(d.dejaPaye) + " DA", t("salesPaid")) + "</div>" +
+    card(da(d.plats) + " DA", t("salesDishes"), "wide") +
+    "</div>" +
     (d.livrees ? "" : '<div class="live-info">' + escapeHtml(t("salesNone")) + "</div>");
 }
 document.querySelectorAll("[data-sales]").forEach(b => b.addEventListener("click", () => {

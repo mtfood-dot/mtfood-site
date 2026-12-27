@@ -1007,7 +1007,7 @@ const I18N = {
     createDriverFailedGeneric: "Impossible d'ajouter le livreur. Réessaie.",
     updateDriverFailedGeneric: "Impossible de modifier le livreur. Réessaie.",
     comptaModePartners: "Partenaires",
-    cdShow: "Voir le détail des commandes", cdHide: "Masquer le détail", cdLoading: "Chargement des commandes…", cdNone: "Aucune commande livrée.", cdDate: "Date", cdOrder: "Commande", cdDishes: "Plats", cdAmount: "Montant plats", cdComm: "Commission", cdTotal: "Total", cdFail: "Impossible de charger le détail.", cdLimit: "Période limitée aux 62 derniers jours affichés.",
+    cdShow: "Voir le détail des commandes", cdHide: "Masquer le détail", cdLoading: "Chargement des commandes…", cdNone: "Aucune commande livrée.", cdDate: "Date", cdOrder: "Commande", cdDishes: "Plats", cdAmount: "Montant plats", cdTotal: "Total", cdFail: "Impossible de charger le détail.", cdLimit: "Période limitée aux 62 derniers jours affichés.",
     comptaModeDrivers: "Livreurs",
     noComptaDriversData: "Aucune livraison sur cette période.",
     loadDriverStatsFailedGeneric: "Impossible de charger les statistiques livreurs. Réessaie.",
@@ -1125,26 +1125,26 @@ const I18N = {
     geoNote: "La position (latitude, longitude) et le rayon définissent où le restaurant livre. Sans rayon : limite par défaut de {max} km. Sans position : calcul depuis le centre de Meftah.",
     geoVille: "Ville", geoLat: "Latitude", geoLng: "Longitude", geoRayon: "Rayon (km)", geoSave: "Enregistrer", geoSaved: "Enregistré.",
     geoProposed: "Proposé par le restaurant", geoApply: "Valider {n} km", geoMap: "Voir sur la carte", geoNoPos: "Position manquante", geoDefaultRay: "rayon par défaut",
-    tabCaisse: "Caisse",
+    tabCaisse: "Remboursements",
     perfTitle: "Temps de livraison", perfN: "{n} commandes livrées analysées", perfPrep: "Préparation restaurant", perfAssign: "Recherche d'un livreur", perfWait: "Attente du livreur au restaurant", perfTrip: "Trajet vers le client", perfTotal: "Durée totale", perfMin: "min",
     perfPerResto: "Par restaurant", perfPerDriver: "Par livreur", perfAnom: "Cas à vérifier", perfNone: "Pas assez de données.", perfNoServer: "Temps de livraison : le serveur n'est pas encore à jour.",
     perfAnTooFast: "Trajet trop rapide ({m} min pour la zone {z})", perfAnBeforeReady: "Récupérée avant « Prête »", perfAnNoPick: "Étape « Récupérée » jamais appuyée", perfAnSlow: "Durée totale très longue ({m} min)", perfAnLongWait: "Livreur resté {m} min au restaurant",
     tabStats: "Statistiques", sdToday: "Aujourd'hui", sd7: "7 jours", sd30: "30 jours", sdAll: "Tout",
     stDelivered: "Livrées", stCancelled: "Annulées", stRate: "Taux d'annulation", stSales: "Chiffre d'affaires (plats)", stBasket: "Panier moyen",
-    stCommission: "Commissions MT", stOffered: "Livraisons offertes (coût MT)", stNewClients: "Nouveaux clients", stPromo: "Remises promo (coût MT)", stInProgress: "En cours",
+    stOffered: "Livraisons offertes (coût MT)", stNewClients: "Nouveaux clients", stPromo: "Remises promo (coût MT)", stInProgress: "En cours",
     stPerDay: "Commandes livrées par jour", stTopRestos: "Top restaurants", stTopDishes: "Top plats", stZones: "Zones les plus commandées",
     stAlerts: "⚠️ Restaurants avec beaucoup d'annulations", stNone: "Aucune donnée sur cette période.", stAlertLine: "{n} : {a} annulées sur {t} commandes",
     backupTitle: "Sauvegarde du Sheet", backupNote: "Une copie automatique est faite chaque nuit (14 conservées dans Drive, dossier « MT Food - Sauvegardes »).",
     backupNow: "💾 Sauvegarder maintenant", backupDone: "Sauvegarde faite : ", backupBusy: "Sauvegarde en cours…",
     caisseRefresh: "↻ Actualiser",
-    caisseNote: "Calcul sur les commandes livrées (paiement à la livraison). Commission MT : {pct} % des plats. Le livreur garde les frais de livraison. Plafond de cash par livreur : {lim} DA.",
-    caisseTotals: "Cash à récupérer chez les livreurs : {a} DA · Commissions MT : {b} DA · À reverser aux restaurants : {c} DA · Livraisons offertes (coût MT) : {d} DA · Remises promo (coût MT) : {e} DA",
-    caisseDrivers: "Livreurs : cash à récupérer", caisseRestos: "Restaurants : à reverser",
-    caisseNone: "Aucune commande livrée pour le moment.",
-    caisseCashIn: "Encaissé", caisseKept: "Frais gardés", caisseDue: "À verser à MT", caissePaid: "Déjà versé", caisseBalance: "Solde",
-    caisseOver: "Au-dessus du plafond", caisseDelivered: "livrée(s)",
-    caisseDishes: "Plats", caisseCommission: "Commission", caisseToPay: "À reverser", caissePaidResto: "Déjà payé",
-    caisseAmount: "Montant (DA)", caisseNoteIn: "Note (facultatif)", caisseAddDriver: "Enregistrer le versement", caisseAddResto: "Enregistrer le paiement",
+    caisseNote: "MT ne prend aucune commission. Le livreur paie le restaurant et garde l'argent du client. MT ne doit au livreur que les remises et livraisons offertes.",
+    caisseTotals: "À rembourser aux livreurs : {a} DA · Livraisons offertes : {d} DA · Remises promo : {e} DA",
+    caisseDrivers: "Livreurs à rembourser",
+    caisseNone: "Rien à rembourser.",
+   
+    caisseDelivered: "livrée(s)",
+   
+    caisseAmount: "Montant (DA)", caisseNoteIn: "Note (facultatif)", caisseAddDriver: "Enregistrer le remboursement",
     caisseBadAmount: "Montant invalide.", caisseSaved: "Enregistré.",
     tabFraud: "Fraude",
     tabMap: "Livreurs en direct", mapNote: "Position et état des livreurs, mis à jour toutes les 30 s. « En ligne » = page ouverte il y a moins de 2 min.", mapAvail: "Disponibles", mapBusy: "En livraison", mapOff: "Hors ligne", mapInactive: "Compte inactif", mapNoPos: "Position inconnue", mapSeen: "Vu il y a {m} min", mapSeenNow: "Vu à l'instant", mapNever: "Jamais vu", mapNoDrivers: "Aucun livreur.", mapCall: "📞 Appeler", mapMsg: "Message", mapLoadFail: "Impossible de charger les livreurs en direct. Le serveur doit être mis à jour (action getDriversLive).",
@@ -1344,7 +1344,7 @@ const I18N = {
     createDriverFailedGeneric: "تعذرت إضافة السائق. أعد المحاولة.",
     updateDriverFailedGeneric: "تعذر تعديل السائق. أعد المحاولة.",
     comptaModePartners: "الشركاء",
-    cdShow: "عرض تفاصيل الطلبات", cdHide: "إخفاء التفاصيل", cdLoading: "جارٍ تحميل الطلبات…", cdNone: "لا توجد طلبات موصّلة.", cdDate: "التاريخ", cdOrder: "الطلب", cdDishes: "الأطباق", cdAmount: "مبلغ الأطباق", cdComm: "العمولة", cdTotal: "المجموع", cdFail: "تعذر تحميل التفاصيل.", cdLimit: "الفترة محدودة بآخر 62 يومًا.",
+    cdShow: "عرض تفاصيل الطلبات", cdHide: "إخفاء التفاصيل", cdLoading: "جارٍ تحميل الطلبات…", cdNone: "لا توجد طلبات موصّلة.", cdDate: "التاريخ", cdOrder: "الطلب", cdDishes: "الأطباق", cdAmount: "مبلغ الأطباق", cdTotal: "المجموع", cdFail: "تعذر تحميل التفاصيل.", cdLimit: "الفترة محدودة بآخر 62 يومًا.",
     comptaModeDrivers: "السائقون",
     noComptaDriversData: "لا توجد عمليات توصيل خلال هذه الفترة.",
     loadDriverStatsFailedGeneric: "تعذر تحميل إحصائيات السائقين. أعد المحاولة.",
@@ -1462,26 +1462,26 @@ const I18N = {
     geoNote: "الموقع (خط العرض والطول) والنطاق يحددان أين يوصّل المطعم. بدون نطاق: الحد الافتراضي {max} كم. بدون موقع: الحساب من مركز المفتاح.",
     geoVille: "المدينة", geoLat: "خط العرض", geoLng: "خط الطول", geoRayon: "النطاق (كم)", geoSave: "حفظ", geoSaved: "تم الحفظ.",
     geoProposed: "اقتراح المطعم", geoApply: "اعتماد {n} كم", geoMap: "عرض على الخريطة", geoNoPos: "الموقع ناقص", geoDefaultRay: "النطاق الافتراضي",
-    tabCaisse: "الصندوق",
+    tabCaisse: "التعويضات",
     perfTitle: "أوقات التوصيل", perfN: "{n} طلب مُسلَّم تم تحليله", perfPrep: "تحضير المطعم", perfAssign: "البحث عن موصّل", perfWait: "انتظار الموصّل في المطعم", perfTrip: "الطريق إلى الزبون", perfTotal: "المدة الإجمالية", perfMin: "د",
     perfPerResto: "حسب المطعم", perfPerDriver: "حسب الموصّل", perfAnom: "حالات للتحقق", perfNone: "لا توجد بيانات كافية.", perfNoServer: "أوقات التوصيل: الخادم غير محدَّث بعد.",
     perfAnTooFast: "طريق سريع جدا ({m} د للمنطقة {z})", perfAnBeforeReady: "تم الاستلام قبل «جاهز»", perfAnNoPick: "لم يتم الضغط على «تم الاستلام»", perfAnSlow: "مدة إجمالية طويلة جدا ({m} د)", perfAnLongWait: "بقي الموصّل {m} د في المطعم",
     tabStats: "الإحصائيات", sdToday: "اليوم", sd7: "7 أيام", sd30: "30 يوما", sdAll: "الكل",
     stDelivered: "تم التسليم", stCancelled: "ملغاة", stRate: "نسبة الإلغاء", stSales: "رقم المعاملات (الأطباق)", stBasket: "متوسط السلة",
-    stCommission: "عمولات MT", stOffered: "توصيل مجاني (تكلفة MT)", stNewClients: "زبائن جدد", stPromo: "خصومات الرموز (تكلفة MT)", stInProgress: "قيد التنفيذ",
+    stOffered: "توصيل مجاني (تكلفة MT)", stNewClients: "زبائن جدد", stPromo: "خصومات الرموز (تكلفة MT)", stInProgress: "قيد التنفيذ",
     stPerDay: "الطلبات المسلّمة يوميا", stTopRestos: "أفضل المطاعم", stTopDishes: "أفضل الأطباق", stZones: "أكثر المناطق طلبا",
     stAlerts: "⚠️ مطاعم بنسبة إلغاء مرتفعة", stNone: "لا توجد بيانات في هذه الفترة.", stAlertLine: "{n}: {a} ملغاة من {t} طلبات",
     backupTitle: "نسخة احتياطية للجدول", backupNote: "تُنشأ نسخة تلقائية كل ليلة (تُحفظ 14 نسخة في Drive، مجلد « MT Food - Sauvegardes »).",
     backupNow: "💾 احفظ نسخة الآن", backupDone: "تمت النسخة الاحتياطية: ", backupBusy: "جارٍ الحفظ…",
     caisseRefresh: "↻ تحديث",
-    caisseNote: "الحساب على الطلبات المسلّمة (الدفع عند الاستلام). عمولة MT: {pct}٪ من ثمن الأطباق. عامل التوصيل يحتفظ برسوم التوصيل. سقف النقد لكل عامل: {lim} دج.",
-    caisseTotals: "نقد يجب استرجاعه من عمال التوصيل: {a} دج · عمولات MT: {b} دج · مستحقات المطاعم: {c} دج · توصيل مجاني (تكلفة MT): {d} دج · خصومات الرموز (تكلفة MT): {e} دج",
-    caisseDrivers: "عمال التوصيل: النقد المستحق", caisseRestos: "المطاعم: المبلغ المستحق",
-    caisseNone: "لا توجد طلبات مسلّمة حتى الآن.",
-    caisseCashIn: "المحصَّل", caisseKept: "الرسوم المحتفظ بها", caisseDue: "المستحق لـ MT", caissePaid: "المدفوع", caisseBalance: "الرصيد",
-    caisseOver: "فوق السقف", caisseDelivered: "مسلَّم",
-    caisseDishes: "الأطباق", caisseCommission: "العمولة", caisseToPay: "المستحق للمطعم", caissePaidResto: "المدفوع",
-    caisseAmount: "المبلغ (دج)", caisseNoteIn: "ملاحظة (اختياري)", caisseAddDriver: "تسجيل الدفعة", caisseAddResto: "تسجيل الدفع",
+    caisseNote: "لا تأخذ MT أي عمولة. عامل التوصيل يدفع للمطعم ويحتفظ بمال الزبون. MT تدين للعامل فقط بالخصومات والتوصيلات المجانية.",
+    caisseTotals: "المستحق لعمال التوصيل: {a} دج · توصيل مجاني: {d} دج · خصومات الرموز: {e} دج",
+    caisseDrivers: "عمال التوصيل المطلوب تعويضهم",
+    caisseNone: "لا يوجد ما يُعوَّض.",
+   
+    caisseDelivered: "مسلَّم",
+   
+    caisseAmount: "المبلغ (دج)", caisseNoteIn: "ملاحظة (اختياري)", caisseAddDriver: "تسجيل التعويض",
     caisseBadAmount: "مبلغ غير صالح.", caisseSaved: "تم التسجيل.",
     tabFraud: "الاحتيال",
     tabMap: "السائقون مباشرة", mapNote: "موقع وحالة السائقين، يُحدَّث كل 30 ثانية. «متصل» = الصفحة مفتوحة منذ أقل من دقيقتين.", mapAvail: "متاحون", mapBusy: "في توصيل", mapOff: "غير متصل", mapInactive: "حساب غير مفعّل", mapNoPos: "الموقع غير معروف", mapSeen: "منذ {m} د", mapSeenNow: "الآن", mapNever: "لم يظهر قط", mapNoDrivers: "لا يوجد سائقون.", mapCall: "📞 اتصال", mapMsg: "رسالة", mapLoadFail: "تعذر تحميل السائقين مباشرة. يجب تحديث الخادم (getDriversLive).",
@@ -2321,37 +2321,25 @@ $("geoBody").addEventListener("click", async (ev) => {
 let CAISSE_DATA = null;
 function da(n) { return Math.round(Number(n) || 0).toLocaleString(LANG === "ar" ? "ar-DZ" : "fr-FR"); }
 function caisseLine(label, val, strong) { return '<span style="display:inline-block;margin-inline-end:12px;">' + escapeHtml(label) + " : " + (strong ? "<b>" : "") + da(val) + " DA" + (strong ? "</b>" : "") + "</span>"; }
-function caisseForm(type, nom) {
+function caisseForm(nom) {
   return '<div class="caisse-form" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
     '<input type="text" inputmode="decimal" class="caisse-amt" placeholder="' + escapeHtml(t("caisseAmount")) + '" style="flex:1 1 110px;min-width:90px;padding:8px;border:1px solid #cfd8e3;border-radius:8px;">' +
     '<input type="text" maxlength="120" class="caisse-note" placeholder="' + escapeHtml(t("caisseNoteIn")) + '" style="flex:2 1 150px;min-width:110px;padding:8px;border:1px solid #cfd8e3;border-radius:8px;">' +
-    '<button type="button" class="btn-refresh caisse-add" data-type="' + type + '" data-nom="' + escapeHtml(nom) + '">' +
-    escapeHtml(t(type === "livreur" ? "caisseAddDriver" : "caisseAddResto")) + "</button></div>";
+    '<button type="button" class="btn-refresh caisse-add" data-type="livreur" data-nom="' + escapeHtml(nom) + '">' + escapeHtml(t("caisseAddDriver")) + "</button></div>";
 }
 function renderCaisse() {
   const d = CAISSE_DATA; if (!d) return;
-  const pct = Math.round((d.params.commission || 0) * 1000) / 10;
-  $("caisseNote").textContent = t("caisseNote").replace("{pct}", pct).replace("{lim}", da(d.params.plafond));
+  $("caisseNote").textContent = t("caisseNote");
   const tt = d.totaux || {};
-  const none = '<div class="partner-card"><div class="meta">' + escapeHtml(t("caisseNone")) + "</div></div>";
-  const drv = (d.livreurs || []).map(x => {
-    const col = x.depasse ? "#b3261e" : (x.solde > 0 ? "#263238" : "#1c7c3a");
-    return '<div class="partner-card" style="border-inline-start:5px solid ' + col + ';"><div class="nom">' + escapeHtml(x.nom) +
-      (x.depasse ? ' <span style="color:#b3261e;font-weight:800;">⚠ ' + escapeHtml(t("caisseOver")) + "</span>" : "") +
-      '</div><div class="meta">' + x.livrees + " " + escapeHtml(t("caisseDelivered")) + "<br>" +
-      caisseLine(t("caisseCashIn"), x.encaisse) + caisseLine(t("caisseKept"), x.garde) + caisseLine(t("caisseDue"), x.du) + caisseLine(t("caissePaid"), x.verse) +
-      '<br><span style="color:' + col + ';">' + caisseLine(t("caisseBalance"), x.solde, true) + "</span></div>" + caisseForm("livreur", x.nom) + "</div>";
-  }).join("") || none;
-  const rst = (d.restos || []).map(x => {
-    return '<div class="partner-card" style="border-inline-start:5px solid ' + (x.solde > 0 ? "#263238" : "#1c7c3a") + ';"><div class="nom">' + escapeHtml(x.nom) +
-      '</div><div class="meta">' + x.livrees + " " + escapeHtml(t("caisseDelivered")) + "<br>" +
-      caisseLine(t("caisseDishes"), x.plats) + caisseLine(t("caisseCommission"), x.commission) + caisseLine(t("caisseToPay"), x.aVerser) + caisseLine(t("caissePaidResto"), x.paye) +
-      "<br>" + caisseLine(t("caisseBalance"), x.solde, true) + "</div>" + caisseForm("resto", x.nom) + "</div>";
-  }).join("") || none;
+  /* solde négatif = MT doit de l'argent au livreur (remise ou livraison offerte) */
+  const owed = (d.livreurs || []).filter(x => x.solde < 0);
+  const drv = owed.map(x => '<div class="partner-card" style="border-inline-start:5px solid #263238;"><div class="nom">' + escapeHtml(x.nom) +
+      '</div><div class="meta">' + x.livrees + " " + escapeHtml(t("caisseDelivered")) + "<br><b><bdi dir=\"ltr\">" + da(-x.solde) + " DA</bdi></b></div>" + caisseForm(x.nom) + "</div>"
+  ).join("") || '<div class="partner-card"><div class="meta">' + escapeHtml(t("caisseNone")) + "</div></div>";
+  const total = owed.reduce((a, x) => a - x.solde, 0);
   $("caisseBody").innerHTML = '<div class="partner-card"><div class="meta"><b>' +
-    escapeHtml(t("caisseTotals").replace("{a}", da(tt.duParLivreurs)).replace("{b}", da(tt.commissions)).replace("{c}", da(tt.aVerserRestos)).replace("{d}", da(tt.livraisonsOffertes || 0)).replace("{e}", da(tt.remisesPromo || 0))) + "</b></div></div>" +
-    '<div class="subheading">' + escapeHtml(t("caisseDrivers")) + "</div>" + drv +
-    '<div class="subheading">' + escapeHtml(t("caisseRestos")) + "</div>" + rst;
+    escapeHtml(t("caisseTotals").replace("{a}", da(total)).replace("{d}", da(tt.livraisonsOffertes || 0)).replace("{e}", da(tt.remisesPromo || 0))) + "</b></div></div>" +
+    '<div class="subheading">' + escapeHtml(t("caisseDrivers")) + "</div>" + drv;
 }
 let STATS_DAYS = 7, STATS_DATA = null;
 async function loadStatsAdmin() {
@@ -2434,7 +2422,7 @@ function renderStats() {
     '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;"><span>' + escapeHtml(d.jours[0].jour) + "</span><span>" + escapeHtml(d.jours[d.jours.length - 1].jour) + "</span></div>";
   $("statsBody").innerHTML =
     '<div class="stats-row">' + card(da(d.livrees), t("stDelivered")) + card(da(d.annulees), t("stCancelled")) + card(d.tauxAnnulation + " %", t("stRate")) + card(da(d.enCours), t("stInProgress")) + "</div>" +
-    '<div class="stats-row" style="margin-top:10px;">' + card(da(d.plats) + " DA", t("stSales")) + card(da(d.panierMoyen) + " DA", t("stBasket")) + card(da(d.commissions) + " DA", t("stCommission")) + "</div>" +
+    '<div class="stats-row" style="margin-top:10px;">' + card(da(d.plats) + " DA", t("stSales")) + card(da(d.panierMoyen) + " DA", t("stBasket")) + "</div>" +
     '<div class="stats-row" style="margin-top:10px;">' + card(da(d.livraisonsOffertes) + " DA (" + da(d.livraisonsOffertesNb) + ")", t("stOffered")) + card(da(d.nouveauxClients), t("stNewClients")) + card(da(d.remisesPromo || 0) + " DA (" + da(d.remisesPromoNb || 0) + ")", t("stPromo")) + "</div>" +
     '<div class="subheading">' + escapeHtml(t("stPerDay")) + '</div><div class="partner-card"><div class="meta">' + bars + "</div></div>" +
     (d.alertes.length ? '<div class="subheading">' + escapeHtml(t("stAlerts")) + '</div><div class="partner-card" id="statsAlerts"><div class="meta">' + d.alertes.map(a => escapeHtml(t("stAlertLine").replace("{n}", a.nom).replace("{a}", a.annulees).replace("{t}", a.total))).join("<br>") + "</div></div>" : "") +
@@ -2455,10 +2443,10 @@ $("caisseBody").addEventListener("click", async (ev) => {
   const form = btn.closest(".caisse-form");
   const amt = form.querySelector(".caisse-amt").value.trim();
   const n = Number(amt.replace(",", "."));
-  if (!amt || !isFinite(n) || n === 0) { showError($("errorBox"), t("caisseBadAmount")); return; }
+  if (!amt || !isFinite(n) || n <= 0) { showError($("errorBox"), t("caisseBadAmount")); return; }
   hideError($("errorBox")); btn.disabled = true;
   try {
-    const d = await apiGet({ action: "csCaisseAdd", password: SESSION_PASSWORD, type: btn.dataset.type, nom: btn.dataset.nom, montant: amt, note: form.querySelector(".caisse-note").value.trim() });
+    const d = await apiGet({ action: "csCaisseAdd", password: SESSION_PASSWORD, type: btn.dataset.type, nom: btn.dataset.nom, montant: String(-n), note: form.querySelector(".caisse-note").value.trim() });
     if (!d.success) { showError($("errorBox"), d.error || t("loadFailedGeneric")); btn.disabled = false; return; }
     showSuccess($("successBox"), t("caisseSaved"));
     await loadCaisseAdmin();
@@ -4514,8 +4502,8 @@ function comptaCardHtml(p) {
   `;
 }
 
-/* Détail des commandes d'un restaurant : date, plats, commission (calculé à partir des commandes livrées de la période) */
-let CD_MENU_MAP = null, CD_PCT = null;
+/* Détail des commandes d'un restaurant : date, plats (calculé à partir des commandes livrées de la période) */
+let CD_MENU_MAP = null;
 const CD_CACHE = {};
 function cdDays(ds, de) {
   const out = [], a = new Date((ds || todayStr()) + "T12:00:00"), b = new Date((de || todayStr()) + "T12:00:00");
@@ -4523,7 +4511,6 @@ function cdDays(ds, de) {
   return out;
 }
 async function cdLoadRefs() {
-  if (CD_PCT === null) { try { const c = await apiGet({ action: "csCaisse", password: SESSION_PASSWORD }); CD_PCT = c && c.success && c.params ? Number(c.params.commission) || 0 : 0; } catch (e) { CD_PCT = 0; } }
   if (!CD_MENU_MAP) { try { const m = await apiGet({ action: "menu" }); const map = {}; ((m && m.items) || []).forEach(it => { const n = String(it.nom || "").trim().toLowerCase(), pa = String(it.partenaire || "").trim().toLowerCase(); if (n && pa) map[n] = pa; }); CD_MENU_MAP = map; } catch (e) { CD_MENU_MAP = {}; } }
 }
 async function cdFetchOrders(ds, de) {
@@ -4547,7 +4534,7 @@ function cdRows(nom, orders) {
     if (!use.length && String(o.partenaire || "").trim().toLowerCase() === me) use = items;
     if (!use.length) return;
     const plats = use.reduce((a, i) => a + i.qty * i.prix, 0);
-    rows.push({ date: String(o.horodatage || ""), numero: String(o.numero || ""), dishes: use.map(i => i.qty + "× " + i.nom).join(", "), plats, comm: Math.round(plats * CD_PCT) });
+    rows.push({ date: String(o.horodatage || ""), numero: String(o.numero || ""), dishes: use.map(i => i.qty + "× " + i.nom).join(", "), plats });
   });
   return rows;
 }
@@ -4555,10 +4542,10 @@ function cdHtml(rows) {
   if (!rows.length) return '<div class="meta">' + escapeHtml(t("cdNone")) + "</div>";
   const th = (x) => '<th style="text-align:start;padding:6px 8px;border-bottom:1px solid #cfd8e3;white-space:nowrap;">' + escapeHtml(t(x)) + "</th>";
   const td = (x, nw) => '<td style="padding:6px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;' + (nw ? "white-space:nowrap;" : "") + '">' + x + "</td>";
-  const sp = rows.reduce((a, r) => a + r.plats, 0), sc = rows.reduce((a, r) => a + r.comm, 0);
-  return '<table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr>' + th("cdDate") + th("cdOrder") + th("cdDishes") + th("cdAmount") + th("cdComm") + "</tr></thead><tbody>" +
-    rows.map(r => "<tr>" + td(escapeHtml(r.date), 1) + td(escapeHtml(r.numero), 1) + td(escapeHtml(r.dishes)) + td("<bdi dir=\"ltr\">" + da(r.plats) + " DA</bdi>", 1) + td("<b><bdi dir=\"ltr\">" + da(r.comm) + " DA</bdi></b>", 1) + "</tr>").join("") +
-    '<tr><td colspan="3" style="padding:8px;font-weight:800;">' + escapeHtml(t("cdTotal")) + " · " + rows.length + '</td><td style="padding:8px;font-weight:800;white-space:nowrap;"><bdi dir="ltr">' + da(sp) + ' DA</bdi></td><td style="padding:8px;font-weight:800;white-space:nowrap;"><bdi dir="ltr">' + da(sc) + " DA</bdi></td></tr></tbody></table>";
+  const sp = rows.reduce((a, r) => a + r.plats, 0);
+  return '<table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr>' + th("cdDate") + th("cdOrder") + th("cdDishes") + th("cdAmount") + "</tr></thead><tbody>" +
+    rows.map(r => "<tr>" + td(escapeHtml(r.date), 1) + td(escapeHtml(r.numero), 1) + td(escapeHtml(r.dishes)) + td("<bdi dir=\"ltr\">" + da(r.plats) + " DA</bdi>", 1) + "</tr>").join("") +
+    '<tr><td colspan="3" style="padding:8px;font-weight:800;">' + escapeHtml(t("cdTotal")) + " · " + rows.length + '</td><td style="padding:8px;font-weight:800;white-space:nowrap;"><bdi dir="ltr">' + da(sp) + " DA</bdi></td></tr></tbody></table>";
 }
 $("listCompta").addEventListener("click", async (e) => {
   const b = e.target.closest(".cd-toggle"); if (!b) return;
