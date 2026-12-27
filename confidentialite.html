@@ -27,8 +27,6 @@
   .updated{font-size:12px;color:var(--muted);margin-bottom:22px;}
   h2{font-size:15px;color:var(--blue-900);margin:22px 0 8px;}
   p, li{font-size:13.5px;line-height:1.7;color:var(--text);}
-  .draft-note{background:#FEF3D4;border:1px solid #F7B500;border-radius:12px;padding:12px 14px;font-size:12.5px;
-    color:#7a5c00;margin-bottom:20px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -46,47 +44,57 @@ let LANG = localStorage.getItem(LANG_KEY) || "fr";
 const TXT = {
   fr: {
     back: "← Retour à l'accueil",
-    draftNote: "⚠️ Modèle de départ à valider par MT Delivery avant publication réelle.",
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : à compléter",
+    updated: "Dernière mise à jour : 27/12/2026",
     body: `
-      <h2>1. Données collectées</h2>
+      <h2>1. Responsable du traitement</h2>
+      <p><b>MT Delivery</b>, Centre ville de Bougara, Blida. Registre de commerce n° <bdi dir="ltr">09/00 6177812A26</bdi>. WhatsApp : <bdi dir="ltr">05 50 15 55 79</bdi>.</p>
+      <h2>2. Données collectées</h2>
       <p>Lors de la création d'un compte ou d'une commande : prénom, nom, e-mail et/ou numéro de téléphone, adresse de livraison, mot de passe (stocké sous forme chiffrée, jamais en texte brut).</p>
       <p><b>Position géographique :</b> lorsque tu utilises « Utiliser ma position actuelle », ta position est lue une seule fois, au moment du clic (jamais en continu). Les coordonnées de ton adresse de livraison, la distance jusqu'au restaurant, la zone et les frais sont enregistrés avec la commande, pour la livraison et le calcul des frais. L'adresse affichée est déterminée grâce au service OpenStreetMap (Nominatim), à qui sont envoyées les coordonnées ou l'adresse que tu saisis. La recherche d'adresse envoie aussi ce que tu tapes au service Photon (Komoot, Allemagne, données OpenStreetMap).</p>
-      <h2>2. Utilisation des données</h2>
+      <p><b>Autres données :</b> la connexion avec Google nous transmet ton nom et ton e-mail. Si tu actives les notifications, un identifiant de ton appareil est enregistré. Pour les livreurs : nom, téléphone, zone, véhicule et position pendant les livraisons ; pour les restaurants : coordonnées de l'établissement et informations de la boutique. Pendant la livraison, le client voit la position du livreur ; elle n'est plus affichée une fois la commande terminée.</p>
+      <h2>3. Utilisation des données</h2>
       <p>Ces données servent uniquement à traiter les commandes, assurer le suivi de livraison, contacter le client en cas de besoin, et améliorer le service.</p>
-      <h2>3. Partage des données</h2>
+      <h2>4. Partage des données</h2>
       <p>Les données nécessaires (nom, téléphone, adresse) sont partagées avec le livreur assigné et le restaurant partenaire concerné, uniquement pour l'exécution de la commande. Aucune donnée n'est vendue à des tiers.</p>
-      <h2>4. Conservation</h2>
+      <h2>5. Prestataires et hébergement</h2>
+      <p>Le service utilise Google (stockage des commandes et comptes, connexion Google, notifications Firebase), Supabase (suivi en temps réel), Cloudflare (hébergement du site), ainsi que les services de cartographie cités au point 2. Ces prestataires peuvent traiter les données hors d'Algérie.</p>
+      <h2>6. Conservation</h2>
       <p>Les données sont conservées tant que le compte est actif. L'utilisateur peut demander la suppression de son compte et de ses données via WhatsApp.</p>
-      <h2>5. Sécurité</h2>
+      <h2>7. Sécurité</h2>
       <p>Les mots de passe sont stockés sous forme chiffrée (hachée). L'accès aux données est limité aux personnes autorisées de MT Delivery.</p>
-      <h2>6. Droits de l'utilisateur</h2>
+      <h2>8. Droits de l'utilisateur</h2>
       <p>L'utilisateur peut à tout moment demander à consulter, corriger ou supprimer ses données personnelles en contactant MT Delivery.</p>
-      <h2>7. Contact</h2>
+      <p>Ces droits sont prévus par la loi n° 18-07 relative à la protection des données à caractère personnel : accès, rectification et opposition. En cochant la case à l'inscription, tu acceptes le traitement décrit ici.</p>
+      <h2>9. Contact</h2>
       <p>Pour toute question : WhatsApp 05 50 15 55 79.</p>
     `
   },
   ar: {
     back: "← الرجوع للصفحة الرئيسية",
-    draftNote: "⚠️ هذا نموذج أولي يجب أن توافق عليه MT Delivery قبل النشر الفعلي.",
     title: "سياسة الخصوصية",
-    updated: "آخر تحديث: يُستكمل لاحقًا",
+    updated: "آخر تحديث: 27/12/2026",
     body: `
-      <h2>1. البيانات المجمّعة</h2>
+      <h2>1. المسؤول عن المعالجة</h2>
+      <p><b>MT Delivery</b>، وسط مدينة بوقرة، البليدة. السجل التجاري رقم <bdi dir="ltr">09/00 6177812A26</bdi>. واتساب: <bdi dir="ltr">05 50 15 55 79</bdi>.</p>
+      <h2>2. البيانات المجمّعة</h2>
       <p>عند إنشاء حساب أو طلب: الاسم الأول، اسم العائلة، البريد الإلكتروني و/أو رقم الهاتف، عنوان التوصيل، كلمة المرور (تُخزَّن بشكل مشفّر، أبدًا كنص صريح).</p>
       <p><b>الموقع الجغرافي:</b> عند استخدام «استخدم موقعي الحالي» تتم قراءة موقعك مرة واحدة فقط عند الضغط (وليس بشكل مستمر). تُسجَّل إحداثيات عنوان التوصيل والمسافة إلى المطعم والمنطقة والرسوم مع الطلب لغرض التوصيل وحساب الرسوم. يتم تحديد العنوان المعروض عبر خدمة OpenStreetMap (Nominatim) التي تُرسَل إليها الإحداثيات أو العنوان الذي تكتبه. كما يُرسَل ما تكتبه في البحث عن العنوان إلى خدمة Photon (Komoot، ألمانيا، بيانات OpenStreetMap).</p>
-      <h2>2. استخدام البيانات</h2>
+      <p><b>بيانات أخرى:</b> الدخول بحساب Google يزوّدنا باسمك وبريدك الإلكتروني. عند تفعيل الإشعارات يُسجَّل معرّف لجهازك. بالنسبة للموصلين: الاسم والهاتف والمنطقة والمركبة والموقع أثناء التوصيل، وبالنسبة للمطاعم: بيانات المؤسسة ومعلومات المحل. أثناء التوصيل يرى العميل موقع الموصل، ولا يُعرض بعد انتهاء الطلب.</p>
+      <h2>3. استخدام البيانات</h2>
       <p>تُستخدم هذه البيانات فقط لمعالجة الطلبات، وتأمين تتبع التوصيل، والتواصل مع العميل عند الحاجة، وتحسين الخدمة.</p>
-      <h2>3. مشاركة البيانات</h2>
+      <h2>4. مشاركة البيانات</h2>
       <p>تتم مشاركة البيانات الضرورية (الاسم، الهاتف، العنوان) مع الموصل المكلّف والمطعم الشريك المعني، فقط لتنفيذ الطلب. لا تُباع أي بيانات لأطراف ثالثة.</p>
-      <h2>4. الاحتفاظ بالبيانات</h2>
+      <h2>5. مقدمو الخدمات والاستضافة</h2>
+      <p>تستعمل الخدمة Google (حفظ الطلبات والحسابات، الدخول بحساب Google، إشعارات Firebase) وSupabase (التتبع الفوري) وCloudflare (استضافة الموقع)، إضافة إلى خدمات الخرائط المذكورة في النقطة 2. وقد يعالج هؤلاء البيانات خارج الجزائر.</p>
+      <h2>6. الاحتفاظ بالبيانات</h2>
       <p>تُحفظ البيانات طالما الحساب نشط. يمكن للمستخدم طلب حذف حسابه وبياناته عبر واتساب.</p>
-      <h2>5. الأمان</h2>
+      <h2>7. الأمان</h2>
       <p>تُخزَّن كلمات المرور بشكل مشفّر. الوصول إلى البيانات محدود للأشخاص المخوّلين في MT Delivery.</p>
-      <h2>6. حقوق المستخدم</h2>
+      <h2>8. حقوق المستخدم</h2>
       <p>يمكن للمستخدم في أي وقت طلب الاطلاع على بياناته الشخصية أو تصحيحها أو حذفها بالتواصل مع MT Delivery.</p>
-      <h2>7. التواصل</h2>
+      <p>ينص القانون رقم 18-07 المتعلق بحماية المعطيات ذات الطابع الشخصي على هذه الحقوق: الاطلاع والتصحيح والاعتراض. بتأشيرك على الخانة عند التسجيل، توافق على المعالجة الموصوفة هنا.</p>
+      <h2>9. التواصل</h2>
       <p>لأي استفسار: واتساب 05 50 15 55 79.</p>
     `
   }
@@ -98,7 +106,6 @@ function render(){
   $("langToggle").textContent = LANG === "ar" ? "FR" : "AR";
   $("back").textContent = TXT[LANG].back;
   $("content").innerHTML =
-    '<div class="draft-note">' + TXT[LANG].draftNote + '</div>' +
     '<h1>' + TXT[LANG].title + '</h1>' +
     '<div class="updated">' + TXT[LANG].updated + '</div>' +
     TXT[LANG].body;

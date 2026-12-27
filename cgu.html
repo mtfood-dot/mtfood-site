@@ -27,8 +27,6 @@
   .updated{font-size:12px;color:var(--muted);margin-bottom:22px;}
   h2{font-size:15px;color:var(--blue-900);margin:22px 0 8px;}
   p, li{font-size:13.5px;line-height:1.7;color:var(--text);}
-  .draft-note{background:#FEF3D4;border:1px solid #F7B500;border-radius:12px;padding:12px 14px;font-size:12.5px;
-    color:#7a5c00;margin-bottom:20px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -46,46 +44,52 @@ let LANG = localStorage.getItem(LANG_KEY) || "fr";
 const TXT = {
   fr: {
     back: "← Retour à l'accueil",
-    draftNote: "⚠️ Modèle de départ à valider par MT Delivery avant publication réelle (coordonnées légales de l'entreprise à compléter : forme juridique, adresse, registre de commerce si applicable).",
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : à compléter",
+    updated: "Dernière mise à jour : 27/12/2026",
     body: `
-      <h2>1. Objet</h2>
-      <p>MT Delivery met en relation des clients, des restaurants/commerces partenaires et des livreurs pour la commande et la livraison de repas dans les zones desservies (les communes ouvertes, indiquées sur le site).</p>
-      <h2>2. Compte utilisateur</h2>
-      <p>La création d'un compte nécessite un prénom, un nom, un e-mail ou un numéro de téléphone, et un mot de passe. L'utilisateur est responsable de la confidentialité de ses identifiants.</p>
-      <h2>3. Commandes et paiement</h2>
-      <p>Les commandes sont payées en espèces à la livraison (paiement à la livraison). Toute commande peut être annulée par MT Delivery en cas de doute ou d'impossibilité de livrer dans la zone choisie.</p>
-      <h2>4. Livraison</h2>
-      <p>Les délais de livraison sont donnés à titre indicatif et peuvent varier selon la zone, la disponibilité des livreurs et les conditions de circulation.</p>
-      <h2>5. Responsabilité</h2>
-      <p>MT Delivery agit comme intermédiaire entre clients, partenaires et livreurs et ne saurait être tenu responsable de la qualité des plats préparés par les partenaires.</p>
-      <h2>6. Modification des conditions</h2>
-      <p>MT Delivery peut modifier les présentes conditions à tout moment ; les utilisateurs seront informés des changements importants.</p>
-      <h2>7. Contact</h2>
-      <p>Pour toute question : WhatsApp 05 50 15 55 79.</p>
+      <h2>1. Éditeur du service</h2>
+      <p><b>MT Delivery</b>, Centre ville de Bougara, Blida. Registre de commerce n° <bdi dir="ltr">09/00 6177812A26</bdi>. WhatsApp : <bdi dir="ltr">05 50 15 55 79</bdi>.</p>
+      <h2>2. Objet</h2>
+      <p>MT Food, service de MT Delivery, met en relation des clients, des restaurants et commerces partenaires et des livreurs pour la commande et la livraison de repas dans les communes ouvertes, indiquées sur le site.</p>
+      <h2>3. Compte client</h2>
+      <p>Un compte est obligatoire pour commander. Il demande un prénom, un nom, un e-mail ou un numéro de téléphone et un mot de passe, ou une connexion avec Google. Tout nouveau compte reste « En attente » jusqu'à son activation par le service client, à demander par WhatsApp au <bdi dir="ltr">05 50 15 55 79</bdi>. L'utilisateur garde ses identifiants secrets.</p>
+      <h2>4. Commandes</h2>
+      <p>Les commandes ne sont pas acceptées après 22 h. Quand un restaurant est fermé, une précommande peut être enregistrée ; elle lui est envoyée à son ouverture. Le client peut annuler tant que le restaurant n'a pas accepté ; ensuite, il doit appeler le service client. MT Delivery peut annuler une commande en cas de doute ou d'impossibilité de livrer.</p>
+      <h2>5. Prix et paiement</h2>
+      <p>Les prix des plats sont fixés par les restaurants. Les frais de livraison vont de 150 à 350 DA selon la distance, pour une livraison jusqu'à 10 km. Le total est affiché avant la confirmation. Le paiement se fait en espèces à la livraison.</p>
+      <h2>6. Livraison</h2>
+      <p>Les délais sont donnés à titre indicatif et dépendent de la préparation, de la disponibilité des livreurs et de la circulation. Le client doit être joignable et présent à l'adresse indiquée.</p>
+      <h2>7. Responsabilité</h2>
+      <p>Les plats sont préparés par les restaurants partenaires, responsables de leur qualité et de leur composition. MT Delivery assure la mise en relation et la livraison. Signalez tout problème au service client. Ces conditions ne limitent pas les droits que la loi reconnaît au consommateur.</p>
+      <h2>8. Données personnelles</h2>
+      <p>Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      <h2>9. Modification et droit applicable</h2>
+      <p>MT Delivery peut modifier ces conditions ; les changements importants sont signalés aux utilisateurs. Le droit algérien s'applique.</p>
     `
   },
   ar: {
     back: "← الرجوع للصفحة الرئيسية",
-    draftNote: "⚠️ هذا نموذج أولي يجب أن توافق عليه MT Delivery قبل النشر الفعلي (يجب استكمال المعلومات القانونية للشركة: الشكل القانوني، العنوان، السجل التجاري إن وجد).",
     title: "شروط الاستخدام",
-    updated: "آخر تحديث: يُستكمل لاحقًا",
+    updated: "آخر تحديث: 27/12/2026",
     body: `
-      <h2>1. الموضوع</h2>
-      <p>تقوم MT Delivery بربط العملاء بالمطاعم/المحلات الشريكة والموصلين من أجل طلب وتوصيل الوجبات في المناطق المخدومة (البلديات المفتوحة والمعروضة على الموقع).</p>
-      <h2>2. الحساب الشخصي</h2>
-      <p>يتطلب إنشاء الحساب الاسم الأول، اسم العائلة، بريد إلكتروني أو رقم هاتف، وكلمة مرور. المستخدم مسؤول عن سرية بيانات تسجيل الدخول الخاصة به.</p>
-      <h2>3. الطلبات والدفع</h2>
-      <p>يتم الدفع نقدًا عند التوصيل. يمكن لـ MT Delivery إلغاء أي طلب في حال وجود شك أو استحالة التوصيل في المنطقة المختارة.</p>
-      <h2>4. التوصيل</h2>
-      <p>مواعيد التوصيل تقديرية وقد تختلف حسب المنطقة وتوفر الموصلين وحالة الطرق.</p>
-      <h2>5. المسؤولية</h2>
-      <p>تعمل MT Delivery كوسيط بين العملاء والشركاء والموصلين ولا تتحمل مسؤولية جودة الأطباق التي يحضرها الشركاء.</p>
-      <h2>6. تعديل الشروط</h2>
-      <p>يمكن لـ MT Delivery تعديل هذه الشروط في أي وقت، وسيتم إخبار المستخدمين بالتغييرات المهمة.</p>
-      <h2>7. التواصل</h2>
-      <p>لأي استفسار: واتساب 05 50 15 55 79.</p>
+      <h2>1. صاحب الخدمة</h2>
+      <p><b>MT Delivery</b>، وسط مدينة بوقرة، البليدة. السجل التجاري رقم <bdi dir="ltr">09/00 6177812A26</bdi>. واتساب: <bdi dir="ltr">05 50 15 55 79</bdi>.</p>
+      <h2>2. الموضوع</h2>
+      <p>MT Food خدمة تابعة لـ MT Delivery، تربط العملاء بالمطاعم والمحلات الشريكة والموصلين لطلب الوجبات وتوصيلها في البلديات المفتوحة المعروضة على الموقع.</p>
+      <h2>3. حساب العميل</h2>
+      <p>الحساب إلزامي لتقديم الطلب. يتطلب الاسم واللقب وبريدًا إلكترونيًا أو رقم هاتف وكلمة مرور، أو الدخول بحساب Google. يبقى كل حساب جديد «في الانتظار» إلى أن تفعّله مصلحة الزبائن، ويُطلب التفعيل عبر واتساب على الرقم <bdi dir="ltr">05 50 15 55 79</bdi>. يحافظ المستخدم على سرية بيانات دخوله.</p>
+      <h2>4. الطلبات</h2>
+      <p>لا تُقبل الطلبات بعد الساعة 22:00. إذا كان المطعم مغلقًا يمكن تسجيل طلب مسبق يُرسل إليه عند فتحه. يمكن للعميل إلغاء الطلب ما دام المطعم لم يقبله، وبعد ذلك يجب الاتصال بمصلحة الزبائن. يمكن لـ MT Delivery إلغاء الطلب عند الشك أو استحالة التوصيل.</p>
+      <h2>5. الأسعار والدفع</h2>
+      <p>تحدد المطاعم أسعار الأطباق. تتراوح رسوم التوصيل بين 150 و350 دج حسب المسافة، لمسافة لا تتجاوز 10 كلم. يظهر المبلغ الإجمالي قبل التأكيد. الدفع نقدًا عند الاستلام.</p>
+      <h2>6. التوصيل</h2>
+      <p>المواعيد تقديرية وتتعلق بمدة التحضير وتوفر الموصلين وحركة المرور. يجب أن يكون العميل متاحًا على الهاتف وحاضرًا في العنوان المذكور.</p>
+      <h2>7. المسؤولية</h2>
+      <p>المطاعم الشريكة هي التي تحضّر الأطباق وتتحمل مسؤولية جودتها ومكوناتها. تتكفل MT Delivery بالوساطة والتوصيل. يُرجى إبلاغ مصلحة الزبائن بأي مشكلة. لا تنتقص هذه الشروط من الحقوق التي يمنحها القانون للمستهلك.</p>
+      <h2>8. البيانات الشخصية</h2>
+      <p>انظر <a href="confidentialite.html">سياسة الخصوصية</a>.</p>
+      <h2>9. التعديل والقانون المطبّق</h2>
+      <p>يمكن لـ MT Delivery تعديل هذه الشروط، ويُعلم المستخدمون بالتغييرات المهمة. يُطبّق القانون الجزائري.</p>
     `
   }
 };
@@ -96,7 +100,6 @@ function render(){
   $("langToggle").textContent = LANG === "ar" ? "FR" : "AR";
   $("back").textContent = TXT[LANG].back;
   $("content").innerHTML =
-    '<div class="draft-note">' + TXT[LANG].draftNote + '</div>' +
     '<h1>' + TXT[LANG].title + '</h1>' +
     '<div class="updated">' + TXT[LANG].updated + '</div>' +
     TXT[LANG].body;
