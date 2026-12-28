@@ -479,6 +479,28 @@ for (const f of pages) {
     /Test/.test(adm) && /200 DA/.test(adm) && !/Autre|Resto|Commission/.test(adm) ? ok("admin : seuls les remboursements aux livreurs") : ko("admin : écran remboursements incorrect");
   }
 
+  console.log("3m. Connexion Google : saisie du code e-mail");
+  for (const page of ["connexion.html", "inscription.html"]) {
+    const p = await newPage(); await p.goto("file://" + path.join(ROOT, page)); await p.waitForTimeout(400);
+    await p.addScriptTag({ path: path.join(ROOT, "verify-code.js") });
+    await p.evaluate(() => {
+      window.__calls = [];
+      const api = async (q) => { __calls.push(q);
+        if (q.action === "clientVerifyEmail") return { success: true };
+        return __calls.length === 1 ? { success: false, code: "verify_required", objet: "reclaim", email: "a@b.dz", vsid: "0".repeat(32), error: "x" } : { success: true, clientId: "C1" }; };
+      window.__res = MTVerify.login("jeton", api);
+    });
+    await p.fill("#mtCode", "123456"); await p.click("#mtCodeOk");
+    const refused = await p.textContent("#mtCodeErr");
+    await p.check("#mtCodeConsent"); await p.click("#mtCodeOk");
+    const r = await p.evaluate(async () => ({ res: await __res, calls: __calls.map((c) => c.action + ":" + (c.consent || "")) }));
+    refused && r.res.success && r.calls.join() === "clientLoginGoogle:,clientVerifyEmail:1,clientLoginGoogle:" ? ok(page + " : code saisi, consentement exigé, connexion rejouée") : ko(page + " : saisie du code défaillante");
+    const again = await p.evaluate(() => { sessionStorage.setItem("mtv_c@d.dz", "1".repeat(32)); MTVerify.ask({ email: "c@d.dz", vsid: "", objet: "link" }, async () => ({})); return !!document.getElementById("mtCodeBox"); });
+    again ? ok(page + " : après un double appui, le code reste saisissable") : ko(page + " : code perdu après un double appui");
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    /verify-code\.js/.test(html) && /MTVerify\.login/.test(html) ? ok(page + " : fenêtre de code branchée") : ko(page + " : fenêtre de code non branchée");
+  }
+
   /* 4. Cache hors-ligne : sw.js doit changer à chaque modification des pages */
   console.log("4. Service worker (version du cache)");
   try {

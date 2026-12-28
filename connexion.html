@@ -154,6 +154,7 @@
 <script src="/client-session.js?v=1"></script>
 <script src="/form-validate.js" defer></script>
 <script src="/google-signin.js?v=4"></script>
+<script src="/verify-code.js"></script>
 <script>
 /* ============================================================
    CONFIGURATION
@@ -311,7 +312,7 @@ if (CONFIG.GOOGLE_CLIENT_ID && window.MTGoogle) {
     onCredential: async (credential) => {
       hideError();
       try {
-        const data = await apiGet({ action: "clientLoginGoogle", credential });
+        const data = await MTVerify.login(credential, apiGet);
         if (data && data.success) {
           let tel = data.telephone || "";
           if (!tel) { try { tel = await MTGoogle.askPhone(data.clientId, apiGet); } catch (e) { tel = ""; } }
