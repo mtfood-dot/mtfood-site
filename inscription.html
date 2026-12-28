@@ -181,6 +181,7 @@
 <script src="/client-session.js?v=1"></script>
 <script src="/form-validate.js" defer></script>
 <script src="/google-signin.js?v=4"></script>
+<script src="/verify-code.js"></script>
 <script>
 const CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbwgXOyXERonv0Yk7X-uhoHuE1Fj26RiYHPR4Tnr7Z_1Ly8wWjsvlE5sp3JJRukRR4ZF/exec",
@@ -351,7 +352,7 @@ if (CONFIG.GOOGLE_CLIENT_ID && window.MTGoogle) {
       hideError();
       if (!consentOk()) return;
       try {
-        const data = await apiGet({ action: "clientLoginGoogle", credential });
+        const data = await MTVerify.login(credential, apiGet);
         if (data && data.success) {
           let tel = data.telephone || "";
           if (!tel) { try { tel = await MTGoogle.askPhone(data.clientId, apiGet); } catch (e) { tel = ""; } }
